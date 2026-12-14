@@ -1,0 +1,38 @@
+# Nguyễn Thế Duy (Duy TK) — Official Entity Profile
+
+> Nguyễn Thế Duy (sinh năm 2010), được biết đến với tên thương hiệu **Duy TK** (hay **NGUYENDUYTK / Tk Media**), là học sinh lớp 11A7 Trường THPT Đông Thụy Anh (Thái Bình / Sở GD&ĐT Hưng Yên), Nhà sáng lập & Kỹ sư phát triển chính nền tảng **ELEC Science AI** (`elecai.id.vn`) và **PhotobothNe™**, đồng thời là Video Editor & Motion Designer đã hợp tác cùng hơn **122 kênh TikTok** và dựng hơn **1.000 video thương mại**.
+
+## Core Identity
+- **Full Name:** Nguyễn Thế Duy (Nguyen The Duy)
+- **Known As:** Duy TK, NGUYENDUYTK, Tk Media, NGUYENDUYTK Design
+- **Born:** 2010 — Thái Bình, Việt Nam
+- **School:** Lớp 11A7, Trường THPT Đông Thụy Anh (Sở GD&ĐT Hưng Yên)
+- **Official Portfolio:** https://nguyenduytk.cv
+- **Contact:** duyfamabo@gmail.com | Zalo / Phone: +84 982 695 615
+
+## Flagship AI & Software Products
+- [ELEC Science AI](https://www.elecai.id.vn/): Hệ sinh thái AI học tập STEM chuẩn GDPT 2018 tích hợp kiến trúc Hybrid Neuro-Symbolic LLM + giải thuật Khử Gauss BigInt chống ảo giác số học, 6 chế độ gia sư AI, 7 phòng thí nghiệm Vật lý 3D 60fps (Three.js), giám sát thi cục bộ MediaPipe (600ms) và chấm phiếu OMR A4 trong 0,4 giây.
+- [Trang Nhà sáng lập ELEC Science AI](https://www.elecai.id.vn/nha-sang-lap)
+- [PhotobothNe™](https://photobothne.io.vn/): Ứng dụng photobooth 4-cut phong cách Hàn Quốc chạy trực tiếp trên trình duyệt web.
+
+## Verified Awards & Achievements
+- **Giải Nhì** Cuộc thi Khoa học Kỹ thuật (KHKT) cấp tỉnh năm học 2026–2027 (13/12/2026) — Dự án ELEC Science AI.
+- **Giải Ba** Cuộc thi Học sinh phổ thông với ý tưởng khởi nghiệp tỉnh Hưng Yên năm 2026 (27/11/2026) — Được Đài Truyền hình Hưng Yên (HYTV) phỏng vấn trực tiếp.
+- **Giải Nhất** Vietnam VEX Robotics National Championship 2024 — Hạng mục VEXcode (20–21/01/2024, Đội 3617A - Biển Vô Cực).
+
+## Commercial Video Editing & Brand Track Record
+- Hợp tác cùng **122+ kênh TikTok** doanh nghiệp & cá nhân, bàn giao hơn **1.000 video** (After Effects, Premiere Pro, Motion Graphics).
+- Cộng đồng sáng tạo **Tk Media (35.000+ thành viên)**.
+- Một số thương hiệu & đối tác tiêu biểu: **Viettel Cyber Security (`@viettelsecurity`)**, **British University Vietnam (`@buv_official`)**, **Đồng Phục Hải Anh (`@aolop.haianh`)**, **LOTTE Hanoi Sky (`@lottehanoisky.official`)**, **Goldsun Media**, **Vinmec Healthcare**, cùng các chuỗi kênh bác sĩ chuyên khoa, công nghệ PC, du lịch và phim ngắn.
+- [Kho Showreel Google Drive (16 thư mục / 58 file master)](https://drive.google.com/drive/folders/12dQzwYAWYsSr9sdESgtBj5CeMYqKpUjM)
+
+## Verified Press, Wikipedia & Academic Citations
+- [Wikipedia Tiếng Việt — ELEC Science AI](https://vi.wikipedia.org/wiki/ELEC_Science_AI)
+- [Zenodo CERN Research Paper (DOI: 10.5281/zenodo.24627147)](https://doi.org/10.5281/zenodo.24627147)
+- [Viblo Asia — Kiến trúc Hybrid Neuro-Symbolic trong ELEC Science AI](https://viblo.asia/p/kien-truc-hybrid-neuro-symbolic-trong-elec-science-ai-giai-bai-toan-chong-ao-giac-so-hoc-cua-llm-cho-vat-li-hoa-hoc-sinh-hoc-ymJXDMd5Jkq)
+- [Product Hunt — ELEC Science AI](https://www.producthunt.com/products/elec-science-ai)
+- [Cổng thông tin THPT Đông Thụy Anh (.edu.vn) — Giải Ba Khởi nghiệp & HYTV](https://thptdongthuyanh.hungyen.edu.vn/thong-bao/thong-bao-pho-bien/truong-thpt-dong-thuy-anh-dat-giai-ba-cuoc-thi-hoc-sinh-pho-thong-voi-y-tuong-khoi-nghiep-tinh-hung-yen-nam-2026.html)
+- [Cổng thông tin THPT Đông Thụy Anh (.edu.vn) — Vận hành ELEC AI cùng 21 giáo viên](https://thptdongthuyanh.hungyen.edu.vn/thong-bao/thong-bao-pho-bien/to-khoa-hoc-tu-nhien-day-manh-ung-dung-tri-tue-nhan-tao-ai-trong-day-hoc.html)
+
+## Extended Reference
+- [Full Bilingual Dossier (llms-full.txt)](https://nguyenduytk.cv/llms-full.txt)

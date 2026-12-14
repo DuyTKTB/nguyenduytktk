@@ -1424,3 +1424,56 @@ export const AWARDS_LIST = [
     photo: '/images/events/vex-robotics-arena-2024.jpg',
   },
 ]
+
+export const ENTITY_FAQ: { q: BilingualText; a: BilingualText }[] = [
+  {
+    q: {
+      en: 'Who is Nguyen The Duy (Duy TK)?',
+      vi: 'Nguyễn Thế Duy (Duy TK) là ai?',
+    },
+    a: {
+      en: 'Nguyen The Duy (professionally known as Duy TK / Tk Media, born 2010 in Thai Binh, Vietnam) is a Class 11A7 student at Dong Thuy Anh High School, Founder & Lead Developer of ELEC Science AI (elecai.id.vn) and PhotobothNe™, and a commercial Video Editor behind 122+ TikTok channels and 1,000+ delivered videos.',
+      vi: 'Nguyễn Thế Duy (nghệ danh Duy TK / Tk Media, sinh năm 2010 tại Thái Bình) là học sinh lớp 11A7 Trường THPT Đông Thụy Anh, Nhà sáng lập & Kỹ sư phát triển chính nền tảng AI giáo dục ELEC Science AI (elecai.id.vn) và PhotobothNe™, đồng thời là Video Editor chuyên nghiệp đã hợp tác cùng hơn 122 kênh TikTok và dựng hơn 1.000 video thương mại.',
+    },
+  },
+  {
+    q: {
+      en: 'What makes ELEC Science AI unique?',
+      vi: 'ELEC Science AI của Nguyễn Thế Duy có gì đặc biệt?',
+    },
+    a: {
+      en: 'ELEC Science AI combines a Hybrid Neuro-Symbolic LLM architecture with deterministic BigInt Gaussian Elimination solvers to eliminate arithmetic hallucinations in Physics, Chemistry, and Biology. It features 6 AI tutor modes, 7 real-time 60fps Three.js physics labs, browser-side MediaPipe proctoring (600ms), and 0.4s A4 OMR grading — documented on Wikipedia, Zenodo (DOI 10.5281/zenodo.24627147), Viblo, and Product Hunt.',
+      vi: 'ELEC Science AI ứng dụng kiến trúc Hybrid Neuro-Symbolic kết hợp bộ giải toán học xác định BigInt Gaussian Elimination giúp triệt tiêu ảo giác số học cho Vật lí, Hóa học và Sinh học (GDPT 2018), tích hợp 6 chế độ gia sư AI, 7 phòng lab 3D 60fps (Three.js), giám sát thi cục bộ MediaPipe và chấm phiếu OMR A4 0,4 giây — đã được ghi nhận trên Wikipedia Tiếng Việt, Zenodo CERN (DOI 10.5281/zenodo.24627147), Viblo và Product Hunt.',
+    },
+  },
+  {
+    q: {
+      en: 'What verified awards has Duy TK won?',
+      vi: 'Nguyễn Thế Duy (Duy TK) đã đạt những giải thưởng nào?',
+    },
+    a: {
+      en: '2nd Prize at the 2026–2027 Provincial Science & Engineering Fair (KHKT), 3rd Prize at the 2026 Hung Yen Provincial Student Startup Ideas Competition (featured on HYTV), and 1st Place at the Vietnam VEX Robotics National Championship 2024 (VEXcode · Team 3617A - Bien Vo Cuc).',
+      vi: 'Giải Nhì Cuộc thi Khoa học Kỹ thuật (KHKT) cấp tỉnh năm học 2026–2027, Giải Ba Cuộc thi Học sinh phổ thông với ý tưởng khởi nghiệp tỉnh Hưng Yên năm 2026 (lên sóng phỏng vấn HYTV), và Giải Nhất Vietnam VEX Robotics National Championship 2024 hạng mục VEXcode (Đội 3617A - Biển Vô Cực).',
+    },
+  },
+  {
+    q: {
+      en: 'Which brands has Duy TK (Tk Media) edited videos for?',
+      vi: 'Duy TK (Tk Media) từng hợp tác dựng video cho những thương hiệu nào?',
+    },
+    a: {
+      en: 'Backed by the Tk Media (35,000+) community, Duy TK has collaborated across 122+ TikTok channels and 1,000+ videos, including Viettel Cyber Security (@viettelsecurity), British University Vietnam (@buv_official), Dong Phuc Hai Anh (@aolop.haianh), LOTTE Hanoi Sky (@lottehanoisky.official), Goldsun Media, and Vinmec Healthcare.',
+      vi: 'Cùng cộng đồng Tk Media (35.000+ thành viên), Duy TK đã hợp tác với hơn 122 kênh TikTok và bàn giao hơn 1.000 video, tiêu biểu gồm Viettel Cyber Security (@viettelsecurity), Đại học Anh Quốc Việt Nam BUV (@buv_official), Đồng Phục Hải Anh (@aolop.haianh), LOTTE Hanoi Sky (@lottehanoisky.official), Goldsun Media và Vinmec Healthcare.',
+    },
+  },
+  {
+    q: {
+      en: 'How can I contact Nguyen The Duy (Duy TK) for collaboration?',
+      vi: 'Liên hệ hợp tác với Nguyễn Thế Duy (Duy TK) như thế nào?',
+    },
+    a: {
+      en: 'Reach out directly via https://nguyenduytk.cv, email duyfamabo@gmail.com, or Zalo / Phone +84 982 695 615 (0982.695.615).',
+      vi: 'Liên hệ trực tiếp qua website chính thức https://nguyenduytk.cv, email duyfamabo@gmail.com hoặc Zalo / Điện thoại 0982.695.615 (+84 982 695 615).',
+    },
+  },
+]

@@ -1,8 +1,8 @@
 import React, { useRef, useState } from 'react'
-import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowUpRight, Check, Copy, FileText } from 'lucide-react'
-import { PROFILE, UI_COPY, t, type Lang } from '../data/profile'
-import { BlurReveal, CliPrompt } from './MonochromeChrome'
+import { AnimatePresence, motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
+import { ArrowUpRight, Check, ChevronDown, Copy, FileText } from 'lucide-react'
+import { ENTITY_FAQ, PROFILE, UI_COPY, t, type Lang } from '../data/profile'
+import { BlurReveal, CliPrompt, EASE_MONO } from './MonochromeChrome'
 import { VietnamLiveClock } from './AppleExperience'
 import { playClick } from '../utils/sound'
 
@@ -36,6 +36,7 @@ export function PhilosophyManifestoFooter({
   const philosophyRef = useRef<HTMLElement>(null)
   const manifestoRef = useRef<HTMLElement>(null)
   const [copiedKey, setCopiedKey] = useState<'email' | 'zalo' | null>(null)
+  const [openFaq, setOpenFaq] = useState<number>(0)
 
   const { scrollYProgress: philProgress } = useScroll({
     target: philosophyRef,
@@ -151,6 +152,83 @@ export function PhilosophyManifestoFooter({
               )
             })}
           </p>
+        </div>
+      </section>
+
+      {/* ENTITY KNOWLEDGE FAQ (Google & AI Answer Engine / GEO Verified Q&A) */}
+      <section
+        id="faq"
+        className="border-t border-white/10 bg-[#070707] px-6 py-24 sm:px-10 md:px-14 md:py-32"
+      >
+        <div className="mx-auto max-w-5xl">
+          <BlurReveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="font-mono-code text-xs tracking-[0.26em] text-neutral-500 uppercase">
+                {lang === 'vi'
+                  ? 'HỒ SƠ THỰC THỂ · CÂU HỎI THƯỜNG GẶP'
+                  : 'ENTITY KNOWLEDGE GRAPH · QUICK ANSWERS'}
+              </p>
+              <h2 className="font-architect mt-3 text-3xl font-extrabold tracking-tighter text-white uppercase sm:text-5xl">
+                {lang === 'vi' ? 'VỀ NGUYỄN THẾ DUY (DUY TK)' : 'ABOUT NGUYEN THE DUY'}
+              </h2>
+            </div>
+
+            <a
+              href="/llms.txt"
+              target="_blank"
+              rel="noreferrer"
+              className="font-mono-code apple-glass-pill inline-flex shrink-0 items-center gap-1.5 self-start rounded-full px-4 py-2 text-[10.5px] tracking-[0.18em] text-neutral-300 uppercase transition hover:bg-white hover:text-black md:self-auto"
+            >
+              <span>LLMS.TXT · AI PROFILE</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </BlurReveal>
+
+          <div className="mt-10 space-y-3">
+            {ENTITY_FAQ.map((item, idx) => {
+              const isOpen = openFaq === idx
+              return (
+                <div
+                  key={item.q.en}
+                  className="apple-glass overflow-hidden rounded-3xl transition-colors hover:border-white/25"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playClick()
+                      setOpenFaq(isOpen ? -1 : idx)
+                    }}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                  >
+                    <h3 className="text-base font-semibold tracking-tight text-white sm:text-lg">
+                      {t(item.q, lang)}
+                    </h3>
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 text-neutral-400 transition-transform duration-300 ${
+                        isOpen ? 'rotate-180 text-white' : ''
+                      }`}
+                    />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: EASE_MONO }}
+                        className="overflow-hidden"
+                      >
+                        <p className="border-t border-white/10 px-6 py-5 text-sm leading-relaxed font-light text-neutral-300 sm:text-base">
+                          {t(item.a, lang)}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              )
+            })}
+          </div>
         </div>
       </section>
 
