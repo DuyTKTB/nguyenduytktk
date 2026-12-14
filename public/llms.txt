@@ -34,5 +34,11 @@
 - [Cổng thông tin THPT Đông Thụy Anh (.edu.vn) — Giải Ba Khởi nghiệp & HYTV](https://thptdongthuyanh.hungyen.edu.vn/thong-bao/thong-bao-pho-bien/truong-thpt-dong-thuy-anh-dat-giai-ba-cuoc-thi-hoc-sinh-pho-thong-voi-y-tuong-khoi-nghiep-tinh-hung-yen-nam-2026.html)
 - [Cổng thông tin THPT Đông Thụy Anh (.edu.vn) — Vận hành ELEC AI cùng 21 giáo viên](https://thptdongthuyanh.hungyen.edu.vn/thong-bao/thong-bao-pho-bien/to-khoa-hoc-tu-nhien-day-manh-ung-dung-tri-tue-nhan-tao-ai-trong-day-hoc.html)
 
-## Extended Reference
+## Dedicated Authority & Machine-Readable Endpoints
+- [Nguyễn Thế Duy (Duy TK) là ai? — Tiểu sử chính thức](https://nguyenduytk.cv/nguyen-the-duy-la-ai)
+- [ELEC Science AI — Kiến trúc & Thông số kỹ thuật](https://nguyenduytk.cv/elec-science-ai)
+- [Duy TK (Tk Media) — Video Editor 122+ Kênh TikTok](https://nguyenduytk.cv/video-editor)
+- [Báo chí, Trích dẫn & 03 Giải thưởng chính thức](https://nguyenduytk.cv/press)
+- [Structured AI Entity Feed (JSON)](https://nguyenduytk.cv/ai-index.json)
 - [Full Bilingual Dossier (llms-full.txt)](https://nguyenduytk.cv/llms-full.txt)
+- [RSS Updates Feed (feed.xml)](https://nguyenduytk.cv/feed.xml)

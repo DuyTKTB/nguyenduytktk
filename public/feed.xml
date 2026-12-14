@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Nguyễn Thế Duy (Duy TK) — Official Portfolio, ELEC Science AI &amp; Tk Media</title>
+    <link>https://nguyenduytk.cv/</link>
+    <description>Cập nhật chính thức về Nguyễn Thế Duy (Duy TK), nền tảng trí tuệ nhân tạo giáo dục ELEC Science AI, giải thưởng KHKT/VEXcode và kho sản xuất video 122+ kênh TikTok.</description>
+    <language>vi-vn</language>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0700</lastBuildDate>
+    <atom:link href="https://nguyenduytk.cv/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Nguyễn Thế Duy (Duy TK) là ai? Hồ sơ chính thức 2026</title>
+      <link>https://nguyenduytk.cv/nguyen-the-duy-la-ai</link>
+      <guid>https://nguyenduytk.cv/nguyen-the-duy-la-ai</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0700</pubDate>
+      <description>Tiểu sử chính thức của Nguyễn Thế Duy (Duy TK, sinh năm 2010): Nhà sáng lập ELEC Science AI, Giải Nhất VEXcode 2024, Giải Nhì KHKT 2026 và Video Editor đứng sau 122+ kênh TikTok &amp; 1.000+ video.</description>
+    </item>
+    <item>
+      <title>ELEC Science AI — Kiến trúc Hybrid Neuro-Symbolic LLM &amp; BigInt Gauss</title>
+      <link>https://nguyenduytk.cv/elec-science-ai</link>
+      <guid>https://nguyenduytk.cv/elec-science-ai</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 +0700</pubDate>
+      <description>Nền tảng học tập STEM chuẩn GDPT 2018 do Nguyễn Thế Duy sáng lập: 6 chế độ gia sư AI, 7 phòng thí nghiệm 3D 60fps Three.js, MediaPipe 600ms, chấm OMR A4 0,4s — công bố trên Wikipedia, Zenodo DOI 10.5281/zenodo.24627147 và Viblo.</description>
+    </item>
+    <item>
+      <title>Duy TK (Tk Media) — Kho Showreel 122+ Kênh TikTok &amp; 1.000+ Video Thương Mại</title>
+      <link>https://nguyenduytk.cv/video-editor</link>
+      <guid>https://nguyenduytk.cv/video-editor</guid>
+      <pubDate>Mon, 14 Dec 2026 18:00:00 +0700</pubDate>
+      <description>Tổng hợp sản phẩm hậu kỳ video cho Viettel Cyber Security, British University Vietnam (BUV), Đồng Phục Hải Anh, LOTTE Hanoi Sky, Goldsun Media, Vinmec và 16 kho dự án Google Drive.</description>
+    </item>
+    <item>
+      <title>Báo chí, Trích dẫn Học thuật &amp; 03 Giải thưởng Tỉnh/Quốc gia của Nguyễn Thế Duy</title>
+      <link>https://nguyenduytk.cv/press</link>
+      <guid>https://nguyenduytk.cv/press</guid>
+      <pubDate>Mon, 30 Nov 2026 10:00:00 +0700</pubDate>
+      <description>6 nguồn xác thực công khai từ cổng .edu.vn THPT Đông Thụy Anh, Đài Truyền hình Hưng Yên (HYTV), Wikipedia Tiếng Việt, Zenodo CERN, Viblo và Product Hunt.</description>
+    </item>
+  </channel>
+</rss>

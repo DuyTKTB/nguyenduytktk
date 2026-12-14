@@ -356,7 +356,35 @@ export function PhilosophyManifestoFooter({
             </div>
           </BlurReveal>
 
-          <div className="font-mono-code mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs tracking-wider text-neutral-500 sm:flex-row sm:items-center md:pr-36">
+          {/* Clean Entity Authority Links Bar for Search & AI Crawl Discovery */}
+          <div className="font-mono-code mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-6 text-[10.5px] tracking-[0.16em] text-neutral-500 uppercase">
+            <span className="text-neutral-400">
+              {lang === 'vi' ? 'TRANG HỒ SƠ CHUYÊN SÂU:' : 'AUTHORITY PAGES:'}
+            </span>
+            <a href="/nguyen-the-duy-la-ai" className="transition hover:text-white">
+              {lang === 'vi' ? 'Nguyễn Thế Duy là ai?' : 'Who is Duy TK?'}
+            </a>
+            <a href="/elec-science-ai" className="transition hover:text-white">
+              ELEC Science AI
+            </a>
+            <a href="/video-editor" className="transition hover:text-white">
+              {lang === 'vi' ? 'Video Editor (122+)' : 'Video Editor (122+)'}
+            </a>
+            <a href="/press" className="transition hover:text-white">
+              {lang === 'vi' ? 'Báo chí & Giải thưởng' : 'Press & Awards'}
+            </a>
+            <a href="/llms.txt" className="transition hover:text-white">
+              llms.txt
+            </a>
+            <a href="/ai-index.json" className="transition hover:text-white">
+              ai-index.json
+            </a>
+            <a href="/feed.xml" className="transition hover:text-white">
+              RSS
+            </a>
+          </div>
+
+          <div className="font-mono-code mt-8 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs tracking-wider text-neutral-500 sm:flex-row sm:items-center md:pr-36">
             <div className="flex items-center gap-3">
               <img
                 src={PROFILE.logos.crownWhite}

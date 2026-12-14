@@ -1,20 +1,30 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "headers": [
     {
-      "source": "/llms.txt",
+      "source": "/(llms\\.txt|llms-full\\.txt|robots\\.txt|humans\\.txt|duytk2026indexnow9a7f4c1e8b3d6052\\.txt)",
       "headers": [
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
       ]
     },
     {
-      "source": "/llms-full.txt",
+      "source": "/ai-index.json",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Content-Type", "value": "application/json; charset=utf-8" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
+      ]
+    },
+    {
+      "source": "/(sitemap\\.xml|feed\\.xml)",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
       ]
     },
@@ -27,13 +37,31 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "index, follow, max-image-preview:large, max-snippet:-1" }
+        { "key": "X-Robots-Tag", "value": "index, follow, max-image-preview:large, max-snippet:-1" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]
     }
   ],
   "rewrites": [
     {
-      "source": "/((?!robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|images/|assets/).*)",
+      "source": "/nguyen-the-duy-la-ai",
+      "destination": "/nguyen-the-duy-la-ai.html"
+    },
+    {
+      "source": "/elec-science-ai",
+      "destination": "/elec-science-ai.html"
+    },
+    {
+      "source": "/video-editor",
+      "destination": "/video-editor.html"
+    },
+    {
+      "source": "/press",
+      "destination": "/press.html"
+    },
+    {
+      "source": "/((?!robots\\.txt|sitemap\\.xml|feed\\.xml|llms\\.txt|llms-full\\.txt|ai-index\\.json|humans\\.txt|duytk2026indexnow9a7f4c1e8b3d6052\\.txt|nguyen-the-duy-la-ai|elec-science-ai|video-editor|press|images/|assets/).*)",
       "destination": "/index.html"
     }
   ]

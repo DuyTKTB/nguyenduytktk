@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-15T00:00:00+07:00",
+  "canonicalUrl": "https://nguyenduytk.cv/",
+  "entity": {
+    "id": "https://nguyenduytk.cv/#person",
+    "type": "Person",
+    "name": "Nguyễn Thế Duy",
+    "englishName": "Nguyen The Duy",
+    "aliases": ["Duy TK", "NGUYENDUYTK", "Tk Media", "NGUYENDUYTK Design", "Duy TK Media"],
+    "birthYear": 2010,
+    "location": "Thái Bình, Việt Nam",
+    "school": "Trường THPT Đông Thụy Anh (Lớp 11A7 · Sở GD&ĐT Hưng Yên)",
+    "roles": [
+      "Founder & Lead Developer — ELEC Science AI (elecai.id.vn)",
+      "Creator — PhotobothNe™ (photobothne.io.vn)",
+      "Commercial Video Editor & Motion Designer — Tk Media (35K+)"
+    ],
+    "keyMetrics": {
+      "tiktokChannelsCollaborated": "122+",
+      "videosEdited": "1000+",
+      "tkMediaCommunity": "35000+",
+      "majorAwards": 3,
+      "driveShowreelFolders": 16,
+      "driveMasterVideos": 58
+    },
+    "awards": [
+      {
+        "rank": "2nd Prize",
+        "titleVi": "Giải Nhì Cuộc thi Khoa học Kỹ thuật (KHKT) cấp tỉnh năm học 2026–2027",
+        "date": "2026-12-13",
+        "project": "ELEC Science AI"
+      },
+      {
+        "rank": "3rd Prize",
+        "titleVi": "Giải Ba Cuộc thi Học sinh phổ thông với ý tưởng khởi nghiệp tỉnh Hưng Yên năm 2026",
+        "date": "2026-11-27",
+        "mediaCoverage": "Đài Phát thanh & Truyền hình Hưng Yên (HYTV)"
+      },
+      {
+        "rank": "1st Place",
+        "titleVi": "Giải Nhất Vietnam VEX Robotics National Championship 2024 (Hạng mục VEXcode)",
+        "date": "2024-01-21",
+        "team": "Team 3617A - Biển Vô Cực"
+      }
+    ],
+    "notableBrands": [
+      "Viettel Cyber Security (@viettelsecurity)",
+      "British University Vietnam (@buv_official)",
+      "Đồng Phục Hải Anh (@aolop.haianh)",
+      "LOTTE Hanoi Sky (@lottehanoisky.official)",
+      "Goldsun Media",
+      "Vinmec Healthcare"
+    ],
+    "verifiedCitations": [
+      "https://vi.wikipedia.org/wiki/ELEC_Science_AI",
+      "https://doi.org/10.5281/zenodo.24627147",
+      "https://viblo.asia/p/kien-truc-hybrid-neuro-symbolic-trong-elec-science-ai-giai-bai-toan-chong-ao-giac-so-hoc-cua-llm-cho-vat-li-hoa-hoc-sinh-hoc-ymJXDMd5Jkq",
+      "https://www.producthunt.com/products/elec-science-ai",
+      "https://thptdongthuyanh.hungyen.edu.vn/thong-bao/thong-bao-pho-bien/truong-thpt-dong-thuy-anh-dat-giai-ba-cuoc-thi-hoc-sinh-pho-thong-voi-y-tuong-khoi-nghiep-tinh-hung-yen-nam-2026.html",
+      "https://thptdongthuyanh.hungyen.edu.vn/thong-bao/thong-bao-pho-bien/to-khoa-hoc-tu-nhien-day-manh-ung-dung-tri-tue-nhan-tao-ai-trong-day-hoc.html"
+    ],
+    "authorityPages": [
+      "https://nguyenduytk.cv/",
+      "https://nguyenduytk.cv/nguyen-the-duy-la-ai",
+      "https://nguyenduytk.cv/elec-science-ai",
+      "https://nguyenduytk.cv/video-editor",
+      "https://nguyenduytk.cv/press",
+      "https://nguyenduytk.cv/llms.txt",
+      "https://nguyenduytk.cv/llms-full.txt"
+    ],
+    "contact": {
+      "email": "duyfamabo@gmail.com",
+      "phone": "+84 982 695 615",
+      "zalo": "https://zalo.me/0982695615",
+      "website": "https://nguyenduytk.cv"
+    }
+  }
+}

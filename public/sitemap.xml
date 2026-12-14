@@ -1,10 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://nguyenduytk.cv/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://nguyenduytk.cv/images/brand/og-duytk-cv.png</image:loc>
+      <image:title>Nguyễn Thế Duy (Duy TK) — Official Portfolio Banner</image:title>
+      <image:caption>Nguyễn Thế Duy (Duy TK), Founder ELEC Science AI &amp; Commercial Video Editor (122+ TikTok channels)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nguyenduytk.cv/images/portrait/duy-cutout-hero.png</image:loc>
+      <image:title>Chân dung Nguyễn Thế Duy (Duy TK)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nguyenduytk.cv/images/brand/tk-crown-white.png</image:loc>
+      <image:title>Logo Vương Miện TK — NGUYENDUYTK Design</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nguyenduytk.cv/nguyen-the-duy-la-ai</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://nguyenduytk.cv/images/portrait/duy-cutout-hero.png</image:loc>
+      <image:title>Nguyễn Thế Duy (Duy TK) là ai — Chân dung chính thức</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nguyenduytk.cv/elec-science-ai</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://nguyenduytk.cv/images/elecai/light-ai-live.jpg</image:loc>
+      <image:title>ELEC Science AI — Gia sư AI Hybrid Neuro-Symbolic</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nguyenduytk.cv/images/elecai/light-teacher-proctor.jpg</image:loc>
+      <image:title>ELEC Science AI — Giám sát thi MediaPipe &amp; OMR 0.4s</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nguyenduytk.cv/video-editor</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://nguyenduytk.cv/images/vault/vinmec-0402.jpg</image:loc>
+      <image:title>Duy TK Video Editor — Sản phẩm thương hiệu Vinmec, Viettel, BUV, Hải Anh, LOTTE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nguyenduytk.cv/press</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://nguyenduytk.cv/images/awards/cert-giai-nhi-khkt-2026.jpg</image:loc>
+      <image:title>Giải Nhì KHKT 2026 — Nguyễn Thế Duy (ELEC Science AI)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nguyenduytk.cv/images/awards/cert-vex-robotics-2024.jpg</image:loc>
+      <image:title>Giải Nhất Quốc gia VEX Robotics 2024 — Nguyễn Thế Duy (Team 3617A)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nguyenduytk.cv/images/events/hytv-interview.jpg</image:loc>
+      <image:title>Nguyễn Thế Duy trả lời phỏng vấn Đài Truyền hình Hưng Yên (HYTV)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://nguyenduytk.cv/llms.txt</loc>
@@ -17,5 +85,11 @@
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nguyenduytk.cv/ai-index.json</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
 </urlset>

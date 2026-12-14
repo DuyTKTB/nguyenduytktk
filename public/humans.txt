@@ -1,0 +1,12 @@
+/* TEAM */
+Creator & Subject: Nguyễn Thế Duy (Duy TK)
+Location: Thái Bình, Việt Nam
+Site: https://nguyenduytk.cv
+Contact: duyfamabo@gmail.com
+Zalo: +84 982 695 615
+
+/* PROJECTS */
+ELEC Science AI: https://www.elecai.id.vn
+PhotobothNe: https://photobothne.io.vn
+Showreel Vault: https://nguyenduytk.cv/video-editor
+LLMs Profile: https://nguyenduytk.cv/llms.txt
