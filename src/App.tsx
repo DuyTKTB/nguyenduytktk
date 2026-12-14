@@ -31,8 +31,14 @@ export default function App() {
   const [toast, setToast] = useState<IslandToastMessage | null>(null)
   const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null)
   const [activeVideo, setActiveVideo] = useState<VideoPreviewItem | null>(null)
+  const [videoPlaylist, setVideoPlaylist] = useState<VideoPreviewItem[]>([])
   const lenisRef = useRef<Lenis | null>(null)
   const toastTimerRef = useRef<number | null>(null)
+
+  const handleOpenVideo = useCallback((video: VideoPreviewItem, playlist?: VideoPreviewItem[]) => {
+    setActiveVideo(video)
+    setVideoPlaylist(playlist && playlist.length > 0 ? playlist : [video])
+  }, [])
 
   const handleIntroReady = useCallback(() => setIntroReady(true), [])
 
@@ -166,7 +172,7 @@ export default function App() {
           />
           <DualPersonaAndWorks
             onOpenLightbox={setLightboxImage}
-            onOpenVideo={setActiveVideo}
+            onOpenVideo={handleOpenVideo}
             lang={lang}
           />
           <PhilosophyManifestoFooter
@@ -194,7 +200,13 @@ export default function App() {
           onCopyText={handleCopyText}
         />
         <MonoLightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
-        <MonoVideoModal video={activeVideo} lang={lang} onClose={() => setActiveVideo(null)} />
+        <MonoVideoModal
+          video={activeVideo}
+          playlist={videoPlaylist}
+          onSelectVideo={setActiveVideo}
+          lang={lang}
+          onClose={() => setActiveVideo(null)}
+        />
       </div>
     </MotionConfig>
   )

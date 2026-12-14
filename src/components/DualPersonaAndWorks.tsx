@@ -2,9 +2,11 @@ import React, { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import {
   ArrowUpRight,
+  ChevronDown,
   Cpu,
   Eye,
   Film,
+  FolderOpen,
   Layers,
   Newspaper,
   Play,
@@ -24,12 +26,15 @@ import {
   PRESS_ARTICLES,
   PROFILE,
   UI_COPY,
+  VIDEO_VAULT_CATEGORIES,
   t,
   type Lang,
   type LightboxImage,
+  type VideoCategory,
   type VideoPreviewItem,
 } from '../data/profile'
 import { BlurReveal, CliPrompt, EASE_MONO, ScrollDepthStage } from './MonochromeChrome'
+import { playClick } from '../utils/sound'
 
 export function DualPersonaAndWorks({
   onOpenLightbox,
@@ -37,12 +42,25 @@ export function DualPersonaAndWorks({
   lang,
 }: {
   onOpenLightbox: (img: LightboxImage) => void
-  onOpenVideo: (video: VideoPreviewItem) => void
+  onOpenVideo: (video: VideoPreviewItem, playlist?: VideoPreviewItem[]) => void
   lang: Lang
 }) {
   const [personaModal, setPersonaModal] = useState<'architect' | 'editor' | null>(null)
   const [elecIdx, setElecIdx] = useState(0)
   const [awardModes, setAwardModes] = useState<Record<string, 'cert' | 'photo'>>({})
+  const [vaultCategory, setVaultCategory] = useState<VideoCategory>('all')
+  const [showAllVault, setShowAllVault] = useState(false)
+  const [showDriveIndex, setShowDriveIndex] = useState(false)
+
+  const filteredVaultVideos =
+    vaultCategory === 'all'
+      ? BRAND_REEL_VIDEOS
+      : BRAND_REEL_VIDEOS.filter((v) => v.category === vaultCategory)
+
+  const visibleVaultVideos =
+    vaultCategory === 'all' && !showAllVault
+      ? filteredVaultVideos.slice(0, 8)
+      : filteredVaultVideos
 
   // Horizontal mouse-wheel-synced field gallery
   const galleryRef = useRef<HTMLElement>(null)
@@ -453,7 +471,7 @@ export function DualPersonaAndWorks({
                       key={vid.id}
                       type="button"
                       data-cursor="play"
-                      onClick={() => onOpenVideo(vid)}
+                      onClick={() => onOpenVideo(vid, ELECAI_VIDEOS)}
                       className="group text-left"
                     >
                       <div className="relative aspect-video overflow-hidden rounded-2xl border border-white/15 bg-black">
@@ -536,62 +554,227 @@ export function DualPersonaAndWorks({
                 ))}
               </div>
 
-              <ScrollDepthStage className="mt-12">
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                  {BRAND_REEL_VIDEOS.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      data-cursor="play"
-                      onClick={() => onOpenVideo(item)}
-                      className="group w-full text-left"
-                    >
-                      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/15 bg-black">
-                        <img
-                          src={item.thumbnail}
-                          alt={t(item.title, lang)}
-                          className="h-full w-full object-cover object-[50%_20%] grayscale transition duration-500 group-hover:scale-[1.04] group-hover:grayscale-0"
-                        />
-                        <span className="font-mono-code apple-glass-pill absolute top-2.5 left-2.5 rounded-full px-3 py-0.5 text-[10px] tracking-widest text-neutral-200 uppercase">
-                          {item.meta}
-                        </span>
-                        <span className="apple-glass-pill absolute right-2.5 bottom-2.5 flex h-9 w-11 items-center justify-center rounded-full text-white transition group-hover:bg-white group-hover:text-black">
-                          <Play className="h-3.5 w-3.5 fill-current" />
-                        </span>
-                      </div>
-                      <p className="font-mono-code mt-3 text-[11px] tracking-wider text-neutral-500 uppercase">
-                        {item.brand}
-                      </p>
-                      <h4 className="mt-1 line-clamp-2 text-sm font-semibold text-neutral-200 transition group-hover:text-white">
-                        {t(item.title, lang)}
-                      </h4>
-                    </button>
-                  ))}
-                </div>
-              </ScrollDepthStage>
+              {/* INTERACTIVE GOOGLE DRIVE & BRAND VIDEO VAULT */}
+              <div className="mt-14">
+                <BlurReveal className="flex flex-col justify-between gap-4 border-t border-white/10 pt-8 md:flex-row md:items-center">
+                  <div>
+                    <p className="font-mono-code text-[11px] tracking-[0.24em] text-neutral-400 uppercase">
+                      {lang === 'vi'
+                        ? '// KHO SHOWREEL ĐỒNG BỘ GOOGLE DRIVE · PHÁT TRỰC TIẾP HD'
+                        : '// SYNCED GOOGLE DRIVE VIDEO VAULT · INSTANT HD STREAM'}
+                    </p>
+                    <p className="mt-1 text-sm font-light text-neutral-300">
+                      {lang === 'vi'
+                        ? `${BRAND_REEL_VIDEOS.length} video chọn lọc có thể xem trực tiếp ngay tại đây — trích từ 16 thư mục gốc (58 file master).`
+                        : `${BRAND_REEL_VIDEOS.length} curated playable master cuts synced directly from 16 Google Drive client folders (58 master files).`}
+                    </p>
+                  </div>
 
-              <BlurReveal className="mt-10 flex flex-wrap items-center gap-2.5">
-                <a
-                  href={PROFILE.links.driveShowreel}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-mono-code inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-semibold tracking-[0.18em] text-black uppercase transition hover:bg-neutral-200"
-                >
-                  <span>{lang === 'vi' ? 'MỞ ĐỦ 16 KHO DRIVE' : 'ALL 16 DRIVE FOLDERS'}</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-                {DRIVE_CLIENT_FOLDERS.map((f) => (
                   <a
-                    key={f.name}
-                    href={f.url}
+                    href={PROFILE.links.driveShowreel}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-mono-code apple-glass-pill rounded-full px-4 py-2.5 text-[11px] tracking-widest text-neutral-300 uppercase transition hover:bg-white hover:text-black"
+                    className="font-mono-code inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-white px-5 py-2.5 text-[11px] font-bold tracking-[0.16em] text-black uppercase transition hover:bg-neutral-200 md:self-auto"
                   >
-                    {f.name} ↗
+                    <FolderOpen className="h-3.5 w-3.5" />
+                    <span>{lang === 'vi' ? 'MỞ DRIVE GỐC (58 FILE)' : 'OPEN RAW DRIVE (58 FILES)'}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
-                ))}
-              </BlurReveal>
+                </BlurReveal>
+
+                {/* Apple Liquid Glass Category Filter Bar */}
+                <div className="mt-6 flex flex-wrap items-center gap-2">
+                  {VIDEO_VAULT_CATEGORIES.map((cat) => {
+                    const active = vaultCategory === cat.id
+                    const count =
+                      cat.id === 'all'
+                        ? BRAND_REEL_VIDEOS.length
+                        : BRAND_REEL_VIDEOS.filter((v) => v.category === cat.id).length
+                    return (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => {
+                          playClick()
+                          setVaultCategory(cat.id)
+                          setShowAllVault(false)
+                        }}
+                        className={`font-mono-code relative inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[11px] tracking-[0.14em] uppercase transition ${
+                          active
+                            ? 'border-white text-black'
+                            : 'border-white/15 bg-white/[0.04] text-neutral-300 hover:border-white/35 hover:text-white'
+                        }`}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="vaultCatPill"
+                            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                            className="absolute inset-0 rounded-full bg-white"
+                          />
+                        )}
+                        <span className="relative z-10 font-semibold">{t(cat.label, lang)}</span>
+                        <span
+                          className={`relative z-10 rounded-full px-1.5 py-0.5 text-[9.5px] ${
+                            active ? 'bg-black/12 text-black' : 'bg-white/10 text-neutral-400'
+                          }`}
+                        >
+                          {count}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+
+                {/* Curated Playable Video Grid */}
+                <ScrollDepthStage className="mt-8">
+                  <motion.div
+                    layout
+                    className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+                  >
+                    <AnimatePresence mode="popLayout">
+                      {visibleVaultVideos.map((item) => (
+                        <motion.button
+                          layout
+                          key={item.id}
+                          type="button"
+                          data-cursor="play"
+                          initial={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }}
+                          animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                          exit={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }}
+                          transition={{ duration: 0.32, ease: EASE_MONO }}
+                          onClick={() => {
+                            playClick()
+                            onOpenVideo(item, filteredVaultVideos)
+                          }}
+                          className="apple-glass apple-glass-hover group flex w-full flex-col overflow-hidden rounded-[1.5rem] p-2.5 text-left"
+                        >
+                          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-black">
+                            <img
+                              src={item.thumbnail}
+                              alt={t(item.title, lang)}
+                              loading="lazy"
+                              className="h-full w-full object-cover object-[50%_22%] grayscale transition duration-500 group-hover:scale-[1.06] group-hover:grayscale-0"
+                            />
+                            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25" />
+                            <span className="font-mono-code apple-glass-pill absolute top-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-[9.5px] tracking-widest text-neutral-200 uppercase">
+                              {item.meta}
+                            </span>
+                            <span className="apple-glass-pill absolute right-2.5 bottom-2.5 flex h-9 w-11 items-center justify-center rounded-full text-white transition group-hover:scale-105 group-hover:bg-white group-hover:text-black">
+                              <Play className="h-3.5 w-3.5 fill-current" />
+                            </span>
+                          </div>
+                          <div className="flex flex-1 flex-col justify-between px-2 pt-3 pb-1.5">
+                            <div>
+                              <p className="font-mono-code truncate text-[10px] tracking-[0.16em] text-neutral-500 uppercase">
+                                {item.brand}
+                              </p>
+                              <h4 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug text-neutral-100 transition group-hover:text-white">
+                                {t(item.title, lang)}
+                              </h4>
+                            </div>
+                            {item.folderLabel && (
+                              <p className="font-mono-code mt-2.5 truncate text-[9.5px] tracking-wider text-neutral-500 uppercase">
+                                {item.folderLabel}
+                              </p>
+                            )}
+                          </div>
+                        </motion.button>
+                      ))}
+                    </AnimatePresence>
+                  </motion.div>
+                </ScrollDepthStage>
+
+                {/* Expand / Collapse All Videos Button (when in Featured All) */}
+                {vaultCategory === 'all' && filteredVaultVideos.length > 8 && (
+                  <div className="mt-8 flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playClick()
+                        setShowAllVault((prev) => !prev)
+                      }}
+                      className="font-mono-code apple-glass-pill inline-flex items-center gap-2 rounded-full px-6 py-3 text-[11px] font-semibold tracking-[0.18em] text-white uppercase transition hover:bg-white hover:text-black"
+                    >
+                      <span>
+                        {showAllVault
+                          ? lang === 'vi'
+                            ? 'THU GỌN DANH SÁCH'
+                            : 'COLLAPSE LIST'
+                          : lang === 'vi'
+                            ? `XEM TẤT CẢ ${filteredVaultVideos.length} VIDEO TRONG VAULT`
+                            : `SHOW ALL ${filteredVaultVideos.length} VAULT VIDEOS`}
+                      </span>
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-300 ${showAllVault ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+                  </div>
+                )}
+
+                {/* Collapsible 15-Folder Google Drive Directory */}
+                <div className="apple-glass mt-10 rounded-3xl p-5 sm:p-6">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playClick()
+                      setShowDriveIndex((prev) => !prev)
+                    }}
+                    className="flex w-full items-center justify-between gap-4 text-left"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white">
+                        <FolderOpen className="h-4 w-4" />
+                      </span>
+                      <div>
+                        <p className="font-mono-code text-xs font-semibold tracking-[0.18em] text-white uppercase">
+                          {lang === 'vi'
+                            ? 'MỤC LỤC 15 THƯ MỤC KHÁCH HÀNG TRÊN GOOGLE DRIVE'
+                            : 'DIRECT INDEX · 15 GOOGLE DRIVE CLIENT FOLDERS'}
+                        </p>
+                        <p className="mt-0.5 text-xs font-light text-neutral-400">
+                          {lang === 'vi'
+                            ? 'Bấm để mở danh sách đầy đủ từng thư mục dự án gốc (SP MKT, Goldsun, Hải Anh, Vinmec, BS Hảo, PC, Du lịch, Phim ngắn...)'
+                            : 'Expand for direct access to every original client folder (SP MKT, Goldsun, Hai Anh, Vinmec, Medical, PC Tech, Travel, Short Films...)'}
+                        </p>
+                      </div>
+                    </div>
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 text-neutral-400 transition-transform duration-300 ${
+                        showDriveIndex ? 'rotate-180 text-white' : ''
+                      }`}
+                    />
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {showDriveIndex && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.35, ease: EASE_MONO }}
+                        className="overflow-hidden"
+                      >
+                        <div className="mt-5 grid gap-2.5 border-t border-white/10 pt-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+                          {DRIVE_CLIENT_FOLDERS.map((f) => (
+                            <a
+                              key={f.name}
+                              href={f.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="font-mono-code group flex items-center justify-between gap-2 rounded-2xl border border-white/12 bg-white/[0.03] px-3.5 py-2.5 text-[10.5px] tracking-wider text-neutral-300 uppercase transition hover:border-white/40 hover:bg-white hover:text-black"
+                            >
+                              <span className="truncate font-medium">{f.name}</span>
+                              <span className="shrink-0 opacity-65 group-hover:opacity-100">
+                                {f.count} ↗
+                              </span>
+                            </a>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </div>
             </article>
 
             {/* WORK 03: PHOTOBOTHNE™ */}

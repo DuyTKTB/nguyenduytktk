@@ -7,7 +7,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion'
-import { Command, ExternalLink, Play, Volume2, VolumeX, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Command, ExternalLink, Play, Volume2, VolumeX, X } from 'lucide-react'
 import {
   PROFILE,
   UI_COPY,
@@ -118,7 +118,10 @@ export function AppleFloatingNav({
       let current = '#hero'
       for (const id of ids) {
         const el = document.querySelector(id) as HTMLElement | null
-        if (el && el.offsetTop <= mark) current = id
+        if (el) {
+          const top = el.getBoundingClientRect().top + y
+          if (top <= mark) current = id
+        }
       }
       setActive(current)
     }
@@ -545,21 +548,48 @@ export function MonoLightbox({
 
 export function MonoVideoModal({
   video,
+  playlist = [],
+  onSelectVideo,
   lang,
   onClose,
 }: {
   video: VideoPreviewItem | null
+  playlist?: VideoPreviewItem[]
+  onSelectVideo?: (next: VideoPreviewItem) => void
   lang: Lang
   onClose: () => void
 }) {
+  const currentIdx = video ? playlist.findIndex((v) => v.id === video.id) : -1
+  const hasPlaylist = playlist.length > 1 && currentIdx >= 0 && !!onSelectVideo
+
+  const goPrev = () => {
+    if (!hasPlaylist || !onSelectVideo) return
+    playClick()
+    onSelectVideo(playlist[(currentIdx - 1 + playlist.length) % playlist.length])
+  }
+
+  const goNext = () => {
+    if (!hasPlaylist || !onSelectVideo) return
+    playClick()
+    onSelectVideo(playlist[(currentIdx + 1) % playlist.length])
+  }
+
   useEffect(() => {
     if (!video) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
+      if (e.key === 'ArrowLeft' && hasPlaylist && onSelectVideo) {
+        onSelectVideo(playlist[(currentIdx - 1 + playlist.length) % playlist.length])
+      }
+      if (e.key === 'ArrowRight' && hasPlaylist && onSelectVideo) {
+        onSelectVideo(playlist[(currentIdx + 1) % playlist.length])
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [video, onClose])
+  }, [video, onClose, hasPlaylist, onSelectVideo, playlist, currentIdx])
+
+  const isVerticalDrive = video?.embedType === 'drive' && video?.aspect === 'vertical'
 
   return (
     <AnimatePresence>
@@ -569,7 +599,7 @@ export function MonoVideoModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[125] flex items-center justify-center bg-black/85 p-4 backdrop-blur-2xl sm:p-8"
+          className="fixed inset-0 z-[150] flex items-center justify-center bg-black/88 p-4 backdrop-blur-2xl sm:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={t(video.title, lang)}
@@ -636,10 +666,11 @@ export function MonoVideoModal({
               </div>
             </div>
 
-            <div className="flex flex-col items-center justify-center bg-black/70 p-4 sm:p-6">
+            <div className="flex flex-col items-center justify-center bg-black/75 p-4 sm:p-6">
               {video.embedType === 'youtube' && video.embedId ? (
                 <div className="aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black">
                   <iframe
+                    key={video.id}
                     src={`https://www.youtube.com/embed/${video.embedId}?autoplay=1&rel=0`}
                     title={t(video.title, lang)}
                     className="h-full w-full border-0"
@@ -648,8 +679,15 @@ export function MonoVideoModal({
                   />
                 </div>
               ) : video.embedType === 'drive' && video.embedId ? (
-                <div className="aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black">
+                <div
+                  className={
+                    isVerticalDrive
+                      ? 'h-[58vh] max-h-[540px] w-full max-w-[330px] overflow-hidden rounded-2xl border border-white/15 bg-black'
+                      : 'aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black'
+                  }
+                >
                   <iframe
+                    key={video.id}
                     src={`https://drive.google.com/file/d/${video.embedId}/preview`}
                     title={t(video.title, lang)}
                     className="h-full w-full border-0"
@@ -660,6 +698,7 @@ export function MonoVideoModal({
               ) : video.embedType === 'tiktok' && video.embedId ? (
                 <div className="h-[520px] w-full max-w-[330px] overflow-hidden rounded-2xl border border-white/15 bg-black">
                   <iframe
+                    key={video.id}
                     src={`https://www.tiktok.com/embed/v2/${video.embedId}`}
                     title={t(video.title, lang)}
                     className="h-full w-full border-0"
@@ -686,11 +725,37 @@ export function MonoVideoModal({
               )}
             </div>
 
-            <div className="border-t border-white/10 px-6 py-4">
-              <p className="text-sm font-semibold text-white">{t(video.title, lang)}</p>
-              <p className="mt-1 text-xs font-light leading-relaxed text-neutral-300">
-                {t(video.description, lang)}
-              </p>
+            <div className="flex flex-col justify-between gap-4 border-t border-white/10 px-6 py-4 sm:flex-row sm:items-center">
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-white">{t(video.title, lang)}</p>
+                <p className="mt-1 line-clamp-2 text-xs font-light leading-relaxed text-neutral-300">
+                  {t(video.description, lang)}
+                </p>
+              </div>
+
+              {hasPlaylist && (
+                <div className="font-mono-code flex shrink-0 items-center gap-2 text-[11px] tracking-widest uppercase">
+                  <button
+                    type="button"
+                    onClick={goPrev}
+                    className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/[0.06] px-3 py-1.5 text-neutral-200 transition hover:bg-white hover:text-black"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                    <span>{lang === 'vi' ? 'TRƯỚC' : 'PREV'}</span>
+                  </button>
+                  <span className="px-1.5 text-neutral-400">
+                    {String(currentIdx + 1).padStart(2, '0')} / {String(playlist.length).padStart(2, '0')}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/[0.06] px-3 py-1.5 text-neutral-200 transition hover:bg-white hover:text-black"
+                  >
+                    <span>{lang === 'vi' ? 'TIẾP' : 'NEXT'}</span>
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              )}
             </div>
           </motion.div>
         </motion.div>
