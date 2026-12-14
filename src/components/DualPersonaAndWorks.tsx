@@ -112,12 +112,12 @@ export function DualPersonaAndWorks({
                 whileHover={{ y: -6 }}
                 transition={{ duration: 0.3, ease: EASE_MONO }}
                 onClick={() => setPersonaModal('architect')}
-                className="apple-glass apple-glass-hover bg-scanlines group flex min-h-[520px] w-full flex-col justify-between rounded-[2rem] p-8 text-left sm:p-12"
+                className="apple-glass apple-glass-hover bg-scanlines group relative flex min-h-[520px] w-full flex-col justify-between overflow-hidden rounded-[2rem] p-8 text-left sm:p-12"
               >
-                <div>
+                <div className="relative z-10">
                   <div className="font-mono-code flex items-center justify-between text-xs tracking-[0.2em] text-neutral-400 uppercase">
                     <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[10px]">
-                      [ ELEC_AI_CORE ]
+                      [ 380K+ PRODUCT USERS ]
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-white">
                       {t(UI_COPY.personas.openDossier, lang)}{' '}
@@ -130,27 +130,27 @@ export function DualPersonaAndWorks({
                   </h3>
                   <p className="mt-4 max-w-lg text-base font-light leading-relaxed text-neutral-300">
                     {lang === 'vi'
-                      ? 'Nhà sáng lập & kỹ sư phát triển chính ELEC Science AI. Bộ giải khoa học xác định BigInt, phòng thí nghiệm 3D Three.js và giám sát thi MediaPipe.'
-                      : 'Founder & lead engineer of ELEC Science AI. Deterministic scientific solvers, Three.js 3D labs, and browser-side MediaPipe proctoring.'}
+                      ? 'Nhà sáng lập PhotobothNe™ (350.000+ user) & ELEC Science AI (30.000+ user & 1.000+ giáo viên). Bộ giải khoa học BigInt, phòng thí nghiệm 3D Three.js và giám sát thi MediaPipe.'
+                      : 'Founder of PhotobothNe™ (350,000+ users) & ELEC Science AI (30,000+ users & 1,000+ teachers). Deterministic BigInt solvers, Three.js 3D labs, and MediaPipe proctoring.'}
                   </p>
 
                   <ul className="font-mono-code mt-7 space-y-2.5 text-xs tracking-wide text-neutral-300 sm:text-sm">
-                    <li>&gt; Hybrid Neuro-Symbolic LLM + BigInt Gauss Solver</li>
-                    <li>&gt; MediaPipe Vision Proctoring (600ms interval)</li>
-                    <li>&gt; Camera A4 OMR Grading (0.4s / sheet)</li>
+                    <li>&gt; PhotobothNe™ — 350,000+ Browser Users</li>
+                    <li>&gt; ELEC Science AI — 30,000+ Users &amp; 1,000+ Teachers</li>
+                    <li>&gt; Hybrid Neuro-Symbolic LLM + MediaPipe (600ms) + 0.4s OMR</li>
                     <li>&gt; Wikipedia · Zenodo CERN DOI · Viblo · Bitcoin OTS</li>
                   </ul>
                 </div>
 
-                <div className="font-mono-code mt-10 rounded-2xl border border-white/12 bg-black/60 p-4 text-[11px] leading-relaxed text-neutral-400 backdrop-blur-xl">
+                <div className="font-mono-code relative z-10 mt-10 rounded-2xl border border-white/12 bg-black/60 p-4 text-[11px] leading-relaxed text-neutral-400 backdrop-blur-xl">
                   <div className="mb-2 flex items-center justify-between border-b border-white/10 pb-2 text-[10px] text-neutral-500">
                     <span>elec_engine — zsh</span>
-                    <span className="text-neutral-300">STATUS: VERIFIED</span>
+                    <span className="text-neutral-300">STATUS: LIVE SCALE</span>
                   </div>
-                  <p className="text-neutral-200">$ verify --project elec-science-ai</p>
-                  <p>[OK] 118 IUPAC elements · 7 Physics labs @ 60fps</p>
-                  <p>[OK] 2nd Prize KHKT 2026 · 3rd Prize Startup 2026</p>
-                  <p className="text-white">[OK] 1st Place VEXcode Nationals (Team 3617A)</p>
+                  <p className="text-neutral-200">$ stats --products photobothne,elec-ai</p>
+                  <p>[OK] PhotobothNe™: 350,000+ active web users</p>
+                  <p>[OK] ELEC Science AI: 30,000+ users · 1,000+ teachers</p>
+                  <p className="text-white">[OK] 2nd KHKT 2026 · 3rd Startup · 1st VEXcode</p>
                 </div>
               </motion.button>
             </BlurReveal>
@@ -162,9 +162,9 @@ export function DualPersonaAndWorks({
                 whileHover={{ y: -6 }}
                 transition={{ duration: 0.3, ease: EASE_MONO }}
                 onClick={() => setPersonaModal('editor')}
-                className="apple-glass apple-glass-hover group flex min-h-[520px] w-full flex-col justify-between rounded-[2rem] p-8 text-left sm:p-12"
+                className="apple-glass apple-glass-hover group relative flex min-h-[520px] w-full flex-col justify-between overflow-hidden rounded-[2rem] p-8 text-left sm:p-12"
               >
-                <div>
+                <div className="relative z-10">
                   <div className="font-mono-code flex items-center justify-between text-xs tracking-[0.2em] text-neutral-400 uppercase">
                     <span className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-[10px] text-white">
                       122+ CHANNELS · 1,000+ VIDEOS
@@ -186,15 +186,16 @@ export function DualPersonaAndWorks({
 
                   <div className="mt-7 space-y-3 border-l border-white/20 pl-5 text-sm text-neutral-300 sm:text-base">
                     <p>
-                      <strong className="font-semibold text-white">Viettel Cyber Security</strong> — #CyberInsiderPodcast & 120.2K pinned post
+                      <strong className="font-semibold text-white">Viettel Cyber Security &amp; FPT</strong> —{' '}
+                      {lang === 'vi' ? '#CyberInsiderPodcast 120.2K view & phim ngắn điện ảnh' : '#CyberInsiderPodcast 120.2K views & narrative film'}
                     </p>
                     <p>
-                      <strong className="font-semibold text-white">British University Vietnam</strong> —{' '}
-                      {lang === 'vi' ? 'Truyền thông giáo dục chuẩn quốc tế' : 'International campus storytelling'}
+                      <strong className="font-semibold text-white">Vinmec Healthcare &amp; Goldsun Media</strong> —{' '}
+                      {lang === 'vi' ? 'Video thương hiệu y tế & thương mại chuẩn chỉnh' : 'High-trust healthcare & commercial brand reels'}
                     </p>
                     <p>
-                      <strong className="font-semibold text-white">Dong Phuc Hai Anh & LOTTE Hanoi Sky</strong> —{' '}
-                      {lang === 'vi' ? 'Reels bắt trend & khung hình tầng 65' : 'High-tempo Reels & 65F visuals'}
+                      <strong className="font-semibold text-white">ClassUp, BUV &amp; Đồng Phục Hải Anh</strong> —{' '}
+                      {lang === 'vi' ? 'Concept EdTech sáng tạo, campus quốc tế & Reels Gen Z' : 'EdTech concepts, international campus & Gen-Z Reels'}
                     </p>
                   </div>
                 </div>
@@ -303,8 +304,8 @@ export function DualPersonaAndWorks({
                   <span className="h-2 w-2 rounded-full bg-white" />
                   <span className="font-mono-code text-xs tracking-[0.22em] text-neutral-400 uppercase">
                     {lang === 'vi'
-                      ? 'NỀN TẢNG EDTECH · KIẾN TRÚC HYBRID NEURO-SYMBOLIC AI'
-                      : 'EDTECH PLATFORM · HYBRID NEURO-SYMBOLIC AI'}
+                      ? 'NỀN TẢNG EDTECH · 30.000+ USER · 1.000+ GIÁO VIÊN'
+                      : 'EDTECH PLATFORM · 30,000+ USERS · 1,000+ TEACHERS'}
                   </span>
                 </div>
 
@@ -314,9 +315,30 @@ export function DualPersonaAndWorks({
 
                 <p className="mt-6 max-w-4xl text-lg leading-relaxed font-light text-neutral-300 sm:text-xl">
                   {lang === 'vi'
-                    ? 'Nền tảng học tập & khảo thí Khoa học Tự nhiên (Vật lý, Hóa học, Sinh học lớp 10–12) chuẩn GDPT 2018. Kết hợp gia sư AI đa phương thức (6 chế độ sư phạm) với bộ giải toán học xác định BigInt, phòng thí nghiệm 3D Three.js, giám sát thi MediaPipe và chấm phiếu A4 OMR 0,4 giây.'
-                    : 'Full-stack STEM learning & exam platform for Vietnamese high school Physics, Chemistry, and Biology. Combines multimodal AI tutoring (6 pedagogical modes) with deterministic BigInt equation solvers, 3D Three.js labs, browser-side MediaPipe proctoring, and 0.4s A4 OMR grading.'}
+                    ? 'Nền tảng học tập & khảo thí Khoa học Tự nhiên (Vật lý, Hóa học, Sinh học lớp 10–12) chuẩn GDPT 2018 — đã đạt hơn 30.000 người dùng và hơn 1.000 giáo viên đang sử dụng. Kết hợp gia sư AI đa phương thức, bộ giải toán học BigInt, phòng lab 3D Three.js, giám sát thi MediaPipe và chấm phiếu A4 OMR 0,4 giây.'
+                    : 'Full-stack STEM learning & exam platform for Vietnamese high school Physics, Chemistry, and Biology — trusted by 30,000+ users and 1,000+ active teachers. Combines multimodal AI tutoring with deterministic BigInt equation solvers, 3D Three.js labs, MediaPipe proctoring, and 0.4s A4 OMR grading.'}
                 </p>
+
+                {/* Live Monochrome Traction Pills for ELEC AI */}
+                <div className="mt-7 grid max-w-2xl grid-cols-3 gap-3">
+                  {[
+                    { val: '30,000+', lbl: lang === 'vi' ? 'Người dùng Web' : 'Active Users' },
+                    { val: '1,000+', lbl: lang === 'vi' ? 'Giáo viên sử dụng' : 'Teachers Adopted' },
+                    { val: '0.4s', lbl: lang === 'vi' ? 'Chấm phiếu A4 OMR' : 'A4 OMR Grading' },
+                  ].map((stat) => (
+                    <div
+                      key={stat.val}
+                      className="apple-glass rounded-2xl px-4 py-3"
+                    >
+                      <p className="font-architect text-2xl font-extrabold text-white sm:text-3xl">
+                        {stat.val}
+                      </p>
+                      <p className="font-mono-code mt-0.5 text-[10px] tracking-wider text-neutral-400 uppercase">
+                        {stat.lbl}
+                      </p>
+                    </div>
+                  ))}
+                </div>
 
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a
@@ -788,8 +810,8 @@ export function DualPersonaAndWorks({
                     <span className="h-2 w-2 rounded-full bg-white" />
                     <span className="font-mono-code text-xs tracking-[0.22em] text-neutral-400 uppercase">
                       {lang === 'vi'
-                        ? 'ỨNG DỤNG WEB · PHOTOBOOTH 4-CUT TRÌNH DUYỆT'
-                        : 'CONSUMER WEB APP · BROWSER 4-CUT STUDIO'}
+                        ? 'ỨNG DỤNG WEB · 350.000+ NGƯỜI DÙNG · PHOTOBOOTH 4-CUT'
+                        : 'CONSUMER WEB APP · 350,000+ USERS · BROWSER 4-CUT STUDIO'}
                     </span>
                   </div>
 
@@ -799,9 +821,27 @@ export function DualPersonaAndWorks({
 
                   <p className="mt-6 max-w-2xl text-lg leading-relaxed font-light text-neutral-300 sm:text-xl">
                     {lang === 'vi'
-                      ? 'Nền tảng photobooth 4-cut phong cách Hàn Quốc chạy trực tiếp trên trình duyệt không cần tải app — tích hợp khung ảnh tùy biến, đèn ring-light giả lập, chụp đôi từ xa và sách ảnh 3D Scrapbook.'
-                      : 'Zero-download Korean 4-cut photobooth built to run directly inside the browser — custom frames, simulated ring light, remote duo shoots, and interactive 3D Scrapbook albums.'}
+                      ? 'Nền tảng photobooth 4-cut phong cách Hàn Quốc chạy trực tiếp trên trình duyệt — đã đạt hơn 350.000 người dùng không cần tải app, tích hợp khung ảnh tùy biến, đèn ring-light giả lập, chụp đôi từ xa và sách ảnh 3D Scrapbook.'
+                      : 'Zero-download Korean 4-cut photobooth surpassing 350,000+ browser users — featuring custom frames, simulated ring light, remote duo shoots, and interactive 3D Scrapbook albums.'}
                   </p>
+
+                  {/* Live Monochrome Traction Strip for PhotobothNe™ */}
+                  <div className="mt-7 grid max-w-xl grid-cols-3 gap-3">
+                    {[
+                      { val: '350K+', lbl: lang === 'vi' ? 'Người dùng Web' : 'Web Users' },
+                      { val: '0 MB', lbl: lang === 'vi' ? 'Không cần tải App' : 'Zero Download' },
+                      { val: '4-CUT', lbl: lang === 'vi' ? '3D Scrapbook & Duo' : '3D Scrapbook' },
+                    ].map((stat) => (
+                      <div key={stat.val} className="apple-glass rounded-2xl px-4 py-3">
+                        <p className="font-architect text-2xl font-extrabold text-white sm:text-3xl">
+                          {stat.val}
+                        </p>
+                        <p className="font-mono-code mt-0.5 text-[10px] tracking-wider text-neutral-400 uppercase">
+                          {stat.lbl}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
 
                   <div className="mt-8">
                     <a
@@ -826,11 +866,12 @@ export function DualPersonaAndWorks({
                     <button
                       key={src}
                       type="button"
+                      data-cursor="zoom"
                       onClick={() =>
                         onOpenLightbox({
                           src,
                           title: `Nguyen The Duy — Frame 0${i + 1}`,
-                          caption: 'PhotobothNe™ 4-Cut aesthetic preview.',
+                          caption: 'PhotobothNe™ 4-Cut aesthetic preview (350,000+ users).',
                         })
                       }
                       className="apple-glass group overflow-hidden rounded-3xl p-2"
@@ -838,6 +879,8 @@ export function DualPersonaAndWorks({
                       <img
                         src={src}
                         alt={`Portrait frame ${i + 1}`}
+                        loading="lazy"
+                        decoding="async"
                         className="aspect-[4/5] w-full rounded-2xl object-cover object-top grayscale transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
                       />
                     </button>
@@ -1147,9 +1190,9 @@ export function DualPersonaAndWorks({
 
                   <div className="grid gap-5 md:grid-cols-3">
                     {[
-                      { k: 'ARCHITECTURE', v: 'Hybrid Neuro-Symbolic (LLM + BigInt Gauss)' },
-                      { k: 'RECOGNITION', v: '2nd KHKT 2026 · 3rd Startup · HYTV · .edu.vn' },
-                      { k: 'IP & ACADEMIC', v: 'Zenodo CERN DOI · Viblo · Wikipedia · Bitcoin OTS' },
+                      { k: 'LIVE SCALE', v: '350,000+ PhotobothNe™ · 30,000+ ELEC AI · 1,000+ Teachers' },
+                      { k: 'ARCHITECTURE', v: 'Hybrid Neuro-Symbolic (LLM + BigInt Gauss + MediaPipe)' },
+                      { k: 'RECOGNITION & IP', v: '2nd KHKT 2026 · 3rd Startup · HYTV · Zenodo DOI · Wikipedia' },
                     ].map((row) => (
                       <div key={row.k} className="rounded-2xl border border-white/12 bg-black/50 p-5">
                         <p className="font-mono-code text-[10px] tracking-[0.22em] text-neutral-400">
@@ -1189,8 +1232,8 @@ export function DualPersonaAndWorks({
                     />
                     <p className="mt-6 max-w-3xl text-lg font-light leading-relaxed text-neutral-200">
                       {lang === 'vi'
-                        ? 'Dựng phim ngắn tối ưu tỷ lệ giữ chân, phụ đề động, speed-ramp và nhịp dựng sắc bén cho Viettel Cyber Security, BUV, Đồng Phục Hải Anh, LOTTE Hanoi Sky, Goldsun và Vinmec.'
-                        : 'High-retention short-form editing, dynamic subtitles, speed-ramps, and visual pacing crafted for Viettel Cyber Security, BUV, Dong Phuc Hai Anh, LOTTE Hanoi Sky, Goldsun, and Vinmec.'}
+                        ? 'Dựng phim ngắn tối ưu tỷ lệ giữ chân, phụ đề động, speed-ramp và nhịp dựng sắc bén cho Viettel Cyber Security, Vinmec Healthcare, Goldsun Media, FPT, ClassUp, BUV và Đồng Phục Hải Anh.'
+                        : 'High-retention short-form editing, dynamic subtitles, speed-ramps, and visual pacing crafted for Viettel Cyber Security, Vinmec Healthcare, Goldsun Media, FPT, ClassUp, BUV, and Dong Phuc Hai Anh.'}
                     </p>
                   </div>
 

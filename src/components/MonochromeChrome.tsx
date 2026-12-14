@@ -17,6 +17,7 @@ import {
   type VideoPreviewItem,
 } from '../data/profile'
 import { playClick, playTick } from '../utils/sound'
+import { PortraitParticle3D } from './PortraitParticle3D'
 
 export const EASE_MONO = [0.22, 1, 0.36, 1] as const
 
@@ -33,7 +34,7 @@ export function CliPrompt({ command }: { command: string }) {
 export function BlurReveal({
   children,
   delay = 0,
-  y = 32,
+  y = 26,
   className = '',
 }: {
   children: React.ReactNode
@@ -43,10 +44,10 @@ export function BlurReveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y, scale: 0.97, filter: 'blur(12px)' }}
-      whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-      viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.78, delay, ease: EASE_MONO }}
+      initial={{ opacity: 0, y, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.62, delay, ease: EASE_MONO }}
       className={className}
     >
       {children}
@@ -66,14 +67,13 @@ export function ScrollDepthStage({
     target: ref,
     offset: ['start 95%', 'start 32%'],
   })
-  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1])
-  const rotateX = useTransform(scrollYProgress, [0, 1], [6, 0])
-  const opacity = useTransform(scrollYProgress, [0, 0.7, 1], [0.5, 0.95, 1])
-  const blur = useTransform(scrollYProgress, [0, 0.65, 1], ['blur(8px)', 'blur(0px)', 'blur(0px)'])
+  const scale = useTransform(scrollYProgress, [0, 1], [0.96, 1])
+  const y = useTransform(scrollYProgress, [0, 1], [20, 0])
+  const opacity = useTransform(scrollYProgress, [0, 0.65, 1], [0.55, 0.95, 1])
 
   return (
-    <div ref={ref} style={{ perspective: 1200 }} className={className}>
-      <motion.div style={{ scale, rotateX, opacity, filter: blur, transformOrigin: 'center top' }}>
+    <div ref={ref} className={className}>
+      <motion.div style={{ scale, y, opacity, transformOrigin: 'center top' }} className="will-change-transform">
         {children}
       </motion.div>
     </div>
@@ -111,21 +111,28 @@ export function AppleFloatingNav({
 
   useEffect(() => {
     const ids = ['#hero', '#origin', '#works', '#press', '#awards', '#contact']
-    const onScroll = () => {
+    let ticking = false
+    const update = () => {
+      ticking = false
       const y = window.scrollY
-      setScrolled(y > 60)
+      setScrolled((prev) => (prev === (y > 60) ? prev : y > 60))
       const mark = y + window.innerHeight * 0.36
       let current = '#hero'
       for (const id of ids) {
         const el = document.querySelector(id) as HTMLElement | null
-        if (el) {
-          const top = el.getBoundingClientRect().top + y
-          if (top <= mark) current = id
+        if (el && el.offsetTop <= mark) {
+          current = id
         }
       }
-      setActive(current)
+      setActive((prev) => (prev === current ? prev : current))
     }
-    onScroll()
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(update)
+      }
+    }
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -290,6 +297,17 @@ export function FloatingPortraitDock({
   const y = useTransform(progress, [0, 1], ['48px', '0px'])
 
   const [isDocked, setIsDocked] = useState(false)
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : true,
+  )
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)')
+    const onChange = () => setIsDesktop(mq.matches)
+    onChange()
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
 
   useEffect(() => {
     const onScroll = () => setIsDocked(window.scrollY > 340)
@@ -298,9 +316,11 @@ export function FloatingPortraitDock({
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  if (!isDesktop) return null
+
   return (
     <div className="pointer-events-none fixed inset-0 z-[76] hidden md:block">
-      {/* Continuous GPU-accelerated pure transparent PNG cutout: monumental in Hero, gliding to clean mini PNG at bottom-right */}
+      {/* Continuous GPU-accelerated 3D Monochrome Point-Cloud Portrait: monumental in Hero, gliding to clean mini 3D badge at bottom-right */}
       <motion.div
         style={{
           scale,
@@ -311,19 +331,21 @@ export function FloatingPortraitDock({
         className="pointer-events-none fixed right-4 bottom-14 h-[84vh] w-[84vh] max-h-[820px] min-h-[540px] max-w-[820px] min-w-[540px] will-change-transform"
       >
         <motion.div
-          initial={{ opacity: 0, y: 52, scale: 0.95, filter: 'blur(14px)' }}
+          initial={{ opacity: 0, y: 36, scale: 0.96 }}
           animate={
             introReady
-              ? { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }
-              : { opacity: 0, y: 52, scale: 0.95, filter: 'blur(14px)' }
+              ? { opacity: 1, y: 0, scale: 1 }
+              : { opacity: 0, y: 36, scale: 0.96 }
           }
-          transition={{ duration: 0.9, delay: 0.28, ease: EASE_MONO }}
+          transition={{ duration: 0.9, delay: 0.2, ease: EASE_MONO }}
           className="h-full w-full"
         >
-          <img
+          <PortraitParticle3D
             src="/images/portrait/duy-cutout-hero.png"
-            alt="Nguyen The Duy — Duy TK"
-            className="h-full w-full object-contain object-bottom drop-shadow-[0_28px_72px_rgba(0,0,0,0.92)] [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)]"
+            introReady={introReady}
+            docked={isDocked}
+            density="hero"
+            ariaLabel="Nguyen The Duy — Duy TK Interactive 3D Particle Portrait"
           />
         </motion.div>
       </motion.div>
@@ -436,22 +458,26 @@ export function SystemDepthHud() {
   const [pct, setPct] = useState(0)
 
   useEffect(() => {
-    const onScroll = () => {
+    let ticking = false
+    const update = () => {
+      ticking = false
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
-      setPct(Math.min(100, Math.max(0, Math.round((window.scrollY / max) * 100))))
+      const next = Math.min(100, Math.max(0, Math.round((window.scrollY / max) * 100)))
+      setPct((prev) => (prev === next ? prev : next))
     }
-    onScroll()
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(update)
+      }
+    }
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
     <>
-      <div
-        aria-hidden="true"
-        className="grain-overlay pointer-events-none fixed inset-0 z-[90] opacity-[0.032] mix-blend-overlay"
-      />
-
       <div
         aria-hidden="true"
         className="pointer-events-none fixed top-0 right-0 z-[95] h-screen w-[2px] bg-white/10"

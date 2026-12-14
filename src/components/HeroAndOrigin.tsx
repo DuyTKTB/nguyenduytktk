@@ -1,6 +1,6 @@
-import React, { useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useSpring, useTransform, useVelocity } from 'framer-motion'
-import { ArrowDownRight } from 'lucide-react'
+import { ArrowDownRight, Eye } from 'lucide-react'
 import {
   MARQUEE_ROW_1,
   MARQUEE_ROW_2,
@@ -12,6 +12,7 @@ import {
   type LightboxImage,
 } from '../data/profile'
 import { BlurReveal, CliPrompt, EASE_MONO } from './MonochromeChrome'
+import { PortraitParticle3D } from './PortraitParticle3D'
 
 export function HeroAndOrigin({
   onScrollTo,
@@ -26,6 +27,17 @@ export function HeroAndOrigin({
 }) {
   const heroRef = useRef<HTMLElement>(null)
   const originRef = useRef<HTMLDivElement>(null)
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false,
+  )
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)')
+    const onChange = () => setIsMobile(mq.matches)
+    onChange()
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
 
   const { scrollY } = useScroll()
   const scrollVelocity = useVelocity(scrollY)
@@ -38,17 +50,17 @@ export function HeroAndOrigin({
     offset: ['start start', 'end start'],
   })
   const titleY = useTransform(heroScroll, [0, 1], [0, -76])
-  const titleScale = useTransform(heroScroll, [0, 1], [1, 1.09])
-  const titleOpacity = useTransform(heroScroll, [0, 0.72], [1, 0.1])
-  const titleBlur = useTransform(heroScroll, [0, 0.72], ['blur(0px)', 'blur(16px)'])
+  const titleScale = useTransform(heroScroll, [0, 1], [1, 1.08])
+  const titleOpacity = useTransform(heroScroll, [0, 0.72], [1, 0.12])
 
   const pillFloatY = useTransform(heroScroll, [0, 1], [0, -52])
 
   const { scrollYProgress: originScroll } = useScroll({
     target: originRef,
-    offset: ['start 72%', 'end 72%'],
+    offset: ['start 76%', 'end 74%'],
   })
-  const originLineScaleY = useTransform(originScroll, [0, 1], [0, 1])
+  const originLineScaleY = useSpring(originScroll, { stiffness: 180, damping: 28 })
+  const originBeamTop = useTransform(originLineScaleY, [0, 1], ['0%', '100%'])
 
   return (
     <>
@@ -75,9 +87,8 @@ export function HeroAndOrigin({
               y: titleY,
               scale: titleScale,
               opacity: titleOpacity,
-              filter: titleBlur,
             }}
-            className="w-full select-none"
+            className="w-full select-none will-change-transform"
           >
             <h1 className="font-architect w-full">
               <motion.span
@@ -107,23 +118,26 @@ export function HeroAndOrigin({
             </h1>
           </motion.div>
 
-          {/* Mobile-only static portrait (Desktop uses continuous scroll-to-bottom-right FloatingPortraitDock!) */}
-          <motion.div
-            initial={{ opacity: 0, y: 36, scale: 0.96, filter: 'blur(12px)' }}
-            animate={
-              introReady
-                ? { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }
-                : { opacity: 0, y: 36, scale: 0.96, filter: 'blur(12px)' }
-            }
-            transition={{ duration: 0.9, delay: 0.28, ease: EASE_MONO }}
-            className="pointer-events-none relative z-20 -mt-8 w-[82vw] max-w-[400px] sm:-mt-14 sm:max-w-[460px] md:hidden"
-          >
-            <img
-              src="/images/portrait/duy-cutout-hero.png"
-              alt="Nguyen The Duy — Duy TK"
-              className="h-auto w-full object-contain drop-shadow-[0_24px_60px_rgba(0,0,0,0.85)] [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)]"
-            />
-          </motion.div>
+          {/* Mobile-only 3D Particle Portrait (Desktop uses continuous scroll-to-bottom-right FloatingPortraitDock!) */}
+          {isMobile && (
+            <motion.div
+              initial={{ opacity: 0, y: 28, scale: 0.96 }}
+              animate={
+                introReady
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: 28, scale: 0.96 }
+              }
+              transition={{ duration: 0.9, delay: 0.24, ease: EASE_MONO }}
+              className="pointer-events-none relative z-20 -mt-8 aspect-square w-[88vw] max-w-[420px] sm:-mt-14 sm:max-w-[460px] md:hidden"
+            >
+              <PortraitParticle3D
+                src="/images/portrait/duy-cutout-hero.png"
+                introReady={introReady}
+                density="compact"
+                ariaLabel="Nguyen The Duy — Duy TK Interactive 3D Particle Portrait"
+              />
+            </motion.div>
+          )}
 
           {/* Floating Crisp Apple Glass Stamp */}
           <motion.div
@@ -190,15 +204,17 @@ export function HeroAndOrigin({
             </div>
             {lang === 'en' ? (
               <p className="text-base leading-snug font-light text-neutral-200 sm:text-lg">
-                Founder of <strong className="font-semibold text-white">ELEC Science AI</strong>. Collaborated with{' '}
+                Founder of <strong className="font-semibold text-white">PhotobothNe™ (350K+ users)</strong> &amp;{' '}
+                <strong className="font-semibold text-white">ELEC Science AI (30K+ users · 1,000+ teachers)</strong>. Collaborated with{' '}
                 <strong className="font-semibold text-white">122+ TikTok channels</strong> &amp; edited{' '}
-                <strong className="font-semibold text-white">1,000+ videos</strong> — including Viettel Cyber Security, BUV, Hai Anh &amp; LOTTE.
+                <strong className="font-semibold text-white">1,000+ videos</strong>.
               </p>
             ) : (
               <p className="text-base leading-snug font-light text-neutral-200 sm:text-lg">
-                Nhà sáng lập <strong className="font-semibold text-white">ELEC Science AI</strong>. Hợp tác hơn{' '}
-                <strong className="font-semibold text-white">122 kênh TikTok</strong> &amp; dựng trên{' '}
-                <strong className="font-semibold text-white">1.000 video</strong> — gồm Viettel Cyber Security, BUV, Hải Anh &amp; LOTTE.
+                Nhà sáng lập <strong className="font-semibold text-white">PhotobothNe™ (350.000+ user)</strong> &amp;{' '}
+                <strong className="font-semibold text-white">ELEC Science AI (30.000+ user · 1.000+ giáo viên)</strong>. Hợp tác{' '}
+                <strong className="font-semibold text-white">122+ kênh TikTok</strong> &amp; dựng trên{' '}
+                <strong className="font-semibold text-white">1.000 video</strong>.
               </p>
             )}
             <p className="font-serif-editorial mt-2 text-sm text-neutral-400 sm:text-base">
@@ -223,14 +239,14 @@ export function HeroAndOrigin({
 
       {/* QUICK KEY NUMBERS GLASS STRIP */}
       <section className="border-t border-white/10 bg-[#070707] px-6 py-10 sm:px-10 md:px-14">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
           {UI_COPY.hero.stats.map((s, idx) => (
-            <BlurReveal key={s.value} delay={idx * 0.05}>
-              <div className="apple-glass rounded-3xl px-6 py-5">
+            <BlurReveal key={`${s.value}-${idx}`} delay={idx * 0.04}>
+              <div className="apple-glass apple-glass-hover h-full rounded-3xl px-5 py-5">
                 <p className="font-architect text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
                   {s.value}
                 </p>
-                <p className="mt-1.5 text-xs font-light text-neutral-400 sm:text-sm">
+                <p className="mt-1.5 text-xs font-light leading-snug text-neutral-400">
                   {t(s.label, lang)}
                 </p>
               </div>
@@ -266,15 +282,15 @@ export function HeroAndOrigin({
         </motion.div>
       </section>
 
-      {/* SECTION 3: THE ORIGIN — Tasteful CLI Prompt + Scroll-Drawn Spine + Apple Glass Timeline */}
-      <section id="origin" className="relative border-b border-white/10 bg-[#070707] px-6 py-32 sm:px-10 md:px-20 md:py-40">
+      {/* SECTION 3: THE ORIGIN — Classic Alternating Vertical Timeline Upgraded with Cinematic Show Reveals */}
+      <section id="origin" className="relative overflow-hidden border-b border-white/10 bg-[#070707] px-6 py-32 sm:px-10 md:px-16 md:py-40">
         <div
           aria-hidden="true"
-          className="mono-spotlight pointer-events-none absolute top-1/3 left-1/2 h-[480px] w-[480px] -translate-x-1/2 rounded-full opacity-50"
+          className="mono-spotlight pointer-events-none absolute top-1/3 left-1/2 h-[540px] w-[540px] -translate-x-1/2 rounded-full opacity-55"
         />
 
         <div className="relative z-10 mx-auto max-w-6xl">
-          <BlurReveal className="mb-24 md:sticky md:top-24 md:z-10 md:mb-28">
+          <BlurReveal className="mb-20 md:sticky md:top-24 md:z-10 md:mb-28">
             <CliPrompt command="./duytk --origin --timeline=2024..2026" />
             <h2 className="font-architect mt-4 text-4xl font-extrabold tracking-tighter text-white uppercase sm:text-5xl md:text-7xl">
               {t(UI_COPY.origin.heading, lang)}
@@ -283,54 +299,171 @@ export function HeroAndOrigin({
           </BlurReveal>
 
           <div ref={originRef} className="relative mx-auto max-w-5xl">
+            {/* Base Vertical Spine */}
             <div
               aria-hidden="true"
-              className="absolute top-0 bottom-0 left-3 w-px bg-white/10 md:left-1/2 md:-translate-x-1/2"
+              className="absolute top-0 bottom-0 left-3 w-px bg-white/12 md:left-1/2 md:-translate-x-1/2"
             />
+            {/* Scroll-Drawn Glowing Vertical Spine */}
             <motion.div
               aria-hidden="true"
               style={{ scaleY: originLineScaleY }}
-              className="absolute top-0 bottom-0 left-3 w-[2px] origin-top bg-white shadow-[0_0_16px_rgba(255,255,255,0.75)] md:left-1/2 md:-translate-x-1/2"
+              className="absolute top-0 bottom-0 left-3 w-[2px] origin-top bg-white shadow-[0_0_18px_rgba(255,255,255,0.85)] will-change-transform md:left-1/2 md:-translate-x-1/2"
+            />
+            {/* Traveling Light Spark at Tip of Drawn Spine */}
+            <motion.div
+              aria-hidden="true"
+              style={{ top: originBeamTop }}
+              className="pointer-events-none absolute left-3 z-20 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_24px_6px_rgba(255,255,255,0.85)] md:left-1/2"
             />
 
             <div className="space-y-20 md:space-y-28">
               {ORIGIN_TIMELINE.map((item, idx) => {
                 const reversed = idx % 2 === 1
+                const cardSlideX = reversed ? 44 : -44
+                const mediaSlideX = reversed ? -36 : 36
                 return (
-                  <BlurReveal
+                  <div
                     key={item.code}
-                    delay={0.04}
-                    className={`relative flex flex-col pl-12 md:flex-row md:items-center md:pl-0 ${
+                    className={`relative flex flex-col gap-6 pl-12 md:flex-row md:items-center md:justify-between md:gap-0 md:pl-0 ${
                       reversed ? 'md:flex-row-reverse' : ''
                     }`}
                   >
-                    <span
+                    {/* Animated Spine Node + Show-Ring Pulse */}
+                    <motion.span
                       aria-hidden="true"
-                      className="absolute top-8 left-[5px] z-10 h-4 w-4 rounded-full bg-white shadow-[0_0_22px_rgba(255,255,255,0.85)] md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2"
+                      initial={{ scale: 0, opacity: 0 }}
+                      whileInView={{ scale: 1, opacity: 1 }}
+                      viewport={{ once: true, amount: 0.35 }}
+                      transition={{ duration: 0.45, ease: EASE_MONO }}
+                      className="absolute top-8 left-[5px] z-10 flex h-4 w-4 items-center justify-center rounded-full bg-white shadow-[0_0_22px_rgba(255,255,255,0.9)] md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2"
+                    >
+                      <motion.span
+                        initial={{ scale: 0.8, opacity: 0.75 }}
+                        whileInView={{ scale: 2.3, opacity: 0 }}
+                        viewport={{ once: true, amount: 0.35 }}
+                        transition={{ duration: 0.9, delay: 0.12, ease: 'easeOut' }}
+                        className="absolute inset-0 rounded-full border border-white"
+                      />
+                    </motion.span>
+
+                    {/* Animated Horizontal Connector Beam from Spine to Card (Desktop) */}
+                    <motion.span
+                      aria-hidden="true"
+                      initial={{ scaleX: 0, opacity: 0 }}
+                      whileInView={{ scaleX: 1, opacity: 1 }}
+                      viewport={{ once: true, amount: 0.35 }}
+                      transition={{ duration: 0.55, delay: 0.08, ease: EASE_MONO }}
+                      className={`pointer-events-none absolute top-1/2 hidden h-px w-[4.5%] bg-gradient-to-r md:block ${
+                        reversed
+                          ? 'left-1/2 origin-left from-white/75 to-white/10'
+                          : 'right-1/2 origin-right from-white/10 to-white/75'
+                      }`}
                     />
 
-                    <div className={`w-full md:w-[46%] ${reversed ? 'md:pl-10' : 'md:pr-10'}`}>
-                      <div className="apple-glass apple-glass-hover rounded-3xl p-8 sm:p-10">
-                        <div className="font-mono-code flex items-center justify-between text-xs tracking-[0.22em] text-neutral-400 uppercase">
+                    {/* Main Narrative Card with Directional 3D Slide-Show Entrance + Sheen Sweep */}
+                    <motion.div
+                      initial={{ opacity: 0, x: cardSlideX, y: 20, scale: 0.96 }}
+                      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.68, ease: EASE_MONO }}
+                      className={`w-full md:w-[46%] ${reversed ? 'md:pl-10' : 'md:pr-10'}`}
+                    >
+                      <div className="apple-glass apple-glass-hover origin-card-shine group rounded-3xl p-7 sm:p-9">
+                        <div className="font-mono-code flex items-center justify-between gap-2 text-xs tracking-[0.22em] text-neutral-400 uppercase">
                           <span>{item.period}</span>
-                          <span className="rounded-full border border-white/15 px-2.5 py-0.5 text-white">
-                            {item.code}
-                          </span>
+                          <div className="flex items-center gap-2">
+                            <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-black">
+                              {item.statValue}
+                            </span>
+                            <span className="rounded-full border border-white/15 px-2.5 py-0.5 text-white">
+                              {item.code}
+                            </span>
+                          </div>
                         </div>
+
                         <h3 className="mt-4 text-xl font-bold tracking-tight text-white sm:text-2xl">
                           {t(item.title, lang)}
                         </h3>
-                        <p className="mt-4 text-sm leading-relaxed font-light text-neutral-300 sm:text-base">
+                        <p className="mt-3.5 text-sm leading-relaxed font-light text-neutral-300 sm:text-base">
                           {t(item.summary, lang)}
                         </p>
+
+                        {/* Staggered Spec Highlight Pills */}
+                        <div className="mt-5 flex flex-wrap gap-2">
+                          {item.highlights.map((hl, hIdx) => (
+                            <motion.span
+                              key={hl.en}
+                              initial={{ opacity: 0, y: 8 }}
+                              whileInView={{ opacity: 1, y: 0 }}
+                              viewport={{ once: true, amount: 0.2 }}
+                              transition={{ duration: 0.42, delay: 0.14 + hIdx * 0.06, ease: EASE_MONO }}
+                              className="font-mono-code rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-[10px] tracking-wider text-neutral-200"
+                            >
+                              {t(hl, lang)}
+                            </motion.span>
+                          ))}
+                        </div>
+
                         <p className="font-mono-code mt-6 border-t border-white/10 pt-4 text-[11px] tracking-[0.2em] text-neutral-400 uppercase">
                           {item.meta}
                         </p>
                       </div>
-                    </div>
+                    </motion.div>
 
-                    <div className="hidden md:block md:w-[46%]" />
-                  </BlurReveal>
+                    {/* Opposite-Side Show Stage: Architectural Numeral + Interactive Proof Photo */}
+                    <motion.div
+                      initial={{ opacity: 0, x: mediaSlideX, y: 24, scale: 0.95 }}
+                      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.72, delay: 0.1, ease: EASE_MONO }}
+                      className={`w-full md:w-[46%] ${reversed ? 'md:pr-10' : 'md:pl-10'}`}
+                    >
+                      <button
+                        type="button"
+                        data-cursor="zoom"
+                        onClick={() =>
+                          onOpenLightbox({
+                            src: item.proofPhoto,
+                            title: t(item.title, lang),
+                            caption: t(item.proofCaption, lang),
+                          })
+                        }
+                        className="apple-glass apple-glass-hover group relative block w-full overflow-hidden rounded-3xl p-2 text-left"
+                      >
+                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.2rem] bg-black">
+                          <img
+                            src={item.proofPhoto}
+                            alt={t(item.proofCaption, lang)}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-cover object-top grayscale transition duration-500 group-hover:scale-[1.05] group-hover:grayscale-0"
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"
+                          />
+                          <span className="font-architect pointer-events-none absolute top-2 right-3 text-5xl leading-none font-extrabold tracking-tighter text-white/20 select-none">
+                            {item.code}
+                          </span>
+                          <div className="absolute inset-x-3.5 bottom-3 flex items-end justify-between gap-2">
+                            <div className="min-w-0">
+                              <p className="font-mono-code text-[9.5px] tracking-[0.18em] text-neutral-300 uppercase">
+                                {item.statValue} · {t(item.statLabel, lang)}
+                              </p>
+                              <p className="mt-0.5 truncate text-xs font-semibold text-white">
+                                {t(item.proofCaption, lang)}
+                              </p>
+                            </div>
+                            <span className="apple-glass-pill inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 font-mono-code text-[9.5px] tracking-widest text-white uppercase transition group-hover:bg-white group-hover:text-black">
+                              <Eye className="h-3 w-3" />
+                              <span>{lang === 'vi' ? 'XEM' : 'ZOOM'}</span>
+                            </span>
+                          </div>
+                        </div>
+                      </button>
+                    </motion.div>
+                  </div>
                 )
               })}
             </div>
@@ -339,8 +472,8 @@ export function HeroAndOrigin({
       </section>
 
       {/* SECTION 4: THE NARRATIVE / ROOTS */}
-      <section className="relative border-b border-white/10 bg-[#070707] px-6 py-32 sm:px-10 md:px-14 md:py-40">
-        <div className="mx-auto max-w-7xl">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#070707] px-6 py-32 sm:px-10 md:px-14 md:py-40">
+        <div className="relative z-10 mx-auto max-w-7xl">
           <BlurReveal className="grid items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="font-mono-code text-xs tracking-[0.28em] text-neutral-500 uppercase">

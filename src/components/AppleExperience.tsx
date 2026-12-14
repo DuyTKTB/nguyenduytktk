@@ -193,7 +193,7 @@ export function SpotlightCommandPalette({
         group: 'nav',
         label: lang === 'vi' ? 'Dự Án Tiêu Biểu — ELEC Science AI & 122+ Kênh TikTok' : 'Selected Works — ELEC Science AI & 122+ TikTok Brands',
         hint: '#works',
-        keywords: 'works projects elec ai tiktok viettel buv hai anh lotte photobothne 1000 video',
+        keywords: 'works projects elec ai tiktok viettel vinmec goldsun fpt classup buv hai anh photobothne 1000 video 350k',
         icon: <Film className="h-4 w-4" />,
         run: () => {
           onClose()

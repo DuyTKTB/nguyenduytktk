@@ -15,10 +15,9 @@ function ManifestoWord({
   range: [number, number]
   progress: MotionValue<number>
 }) {
-  const opacity = useTransform(progress, range, [0.12, 1])
-  const blur = useTransform(progress, range, ['blur(5px)', 'blur(0px)'])
+  const opacity = useTransform(progress, range, [0.14, 1])
   return (
-    <motion.span style={{ opacity, filter: blur }} className="inline-block text-white">
+    <motion.span style={{ opacity }} className="inline-block text-white">
       {word}
     </motion.span>
   )
@@ -46,12 +45,10 @@ export function PhilosophyManifestoFooter({
   const phase1Opacity = useTransform(philProgress, [0, 0.34, 0.42, 1], [1, 1, 0, 0])
   const phase1Y = useTransform(philProgress, [0, 0.34, 0.44, 1], [0, 0, -48, -48])
   const phase1Scale = useTransform(philProgress, [0, 0.34, 0.44, 1], [1, 1, 0.94, 0.94])
-  const phase1Blur = useTransform(philProgress, [0, 0.32, 0.42, 1], ['blur(0px)', 'blur(0px)', 'blur(18px)', 'blur(18px)'])
 
   const phase2Opacity = useTransform(philProgress, [0, 0.56, 0.66, 1], [0, 0, 1, 1])
   const phase2Y = useTransform(philProgress, [0, 0.56, 0.66, 1], [48, 48, 0, 0])
   const phase2Scale = useTransform(philProgress, [0, 0.56, 0.66, 1], [0.94, 0.94, 1, 1])
-  const phase2Blur = useTransform(philProgress, [0, 0.56, 0.66, 1], ['blur(18px)', 'blur(18px)', 'blur(0px)', 'blur(0px)'])
 
   const { scrollYProgress: manProgress } = useScroll({
     target: manifestoRef,
@@ -84,9 +81,8 @@ export function PhilosophyManifestoFooter({
                 opacity: phase1Opacity,
                 y: phase1Y,
                 scale: phase1Scale,
-                filter: phase1Blur,
               }}
-              className="absolute inset-x-0 flex flex-col items-center"
+              className="absolute inset-x-0 flex flex-col items-center will-change-transform"
             >
               <span className="font-mono-code rounded-full border border-black/15 px-4 py-1 text-xs tracking-[0.28em] text-neutral-600 uppercase">
                 {t(UI_COPY.philosophy.p1Tag, lang)}
@@ -104,9 +100,8 @@ export function PhilosophyManifestoFooter({
                 opacity: phase2Opacity,
                 y: phase2Y,
                 scale: phase2Scale,
-                filter: phase2Blur,
               }}
-              className="flex flex-col items-center"
+              className="flex flex-col items-center will-change-transform"
             >
               <span className="font-mono-code rounded-full border border-black/15 px-4 py-1 text-xs tracking-[0.28em] text-neutral-600 uppercase">
                 {t(UI_COPY.philosophy.p2Tag, lang)}
@@ -129,12 +124,12 @@ export function PhilosophyManifestoFooter({
         </div>
       </section>
 
-      {/* WORD-BY-WORD BLUR-TO-SHARP SCROLL MANIFESTO */}
+      {/* WORD-BY-WORD SMOOTH SCROLL MANIFESTO */}
       <section
         ref={manifestoRef}
-        className="flex min-h-[75vh] items-center justify-center bg-black px-6 py-32 sm:px-10 md:px-14"
+        className="relative flex min-h-[75vh] items-center justify-center overflow-hidden bg-black px-6 py-32 sm:px-10 md:px-14"
       >
-        <div className="mx-auto max-w-5xl">
+        <div className="relative z-10 mx-auto max-w-5xl">
           <p className="font-mono-code mb-10 text-xs tracking-[0.28em] text-neutral-500 uppercase">
             {t(UI_COPY.manifesto.eyebrow, lang)}
           </p>

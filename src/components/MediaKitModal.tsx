@@ -79,7 +79,7 @@ export function MediaKitModal({
                   type="button"
                   onClick={() =>
                     onCopyText(
-                      `Nguyễn Thế Duy (Duy TK) | Founder ELEC Science AI (elecai.id.vn) | 122+ TikTok Channels & 1,000+ Videos | Email: ${PROFILE.email} | Zalo: ${PROFILE.phone}`,
+                      `Nguyễn Thế Duy (Duy TK) | Founder PhotobothNe™ (350K+ users) & ELEC Science AI (30K+ users, 1,000+ teachers) | 122+ TikTok Channels & 1,000+ Videos | Email: ${PROFILE.email} | Zalo: ${PROFILE.phone}`,
                       lang === 'vi' ? 'Đã sao chép tóm tắt hồ sơ' : 'Profile summary copied',
                     )
                   }
@@ -139,27 +139,31 @@ export function MediaKitModal({
               </div>
 
               {/* Key Numbers Strip */}
-              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
                 {[
                   {
+                    val: '350K+',
+                    label: lang === 'vi' ? 'User PhotobothNe™' : 'PhotobothNe™ Users',
+                  },
+                  {
+                    val: '30K+',
+                    label: lang === 'vi' ? 'User ELEC AI' : 'ELEC AI Users',
+                  },
+                  {
+                    val: '1,000+',
+                    label: lang === 'vi' ? 'Giáo viên ELEC AI' : 'Teachers on ELEC AI',
+                  },
+                  {
                     val: '122+',
-                    label: lang === 'vi' ? 'Kênh TikTok hợp tác' : 'TikTok Channels',
+                    label: lang === 'vi' ? 'Kênh TikTok' : 'TikTok Channels',
                   },
                   {
                     val: '1,000+',
                     label: lang === 'vi' ? 'Video đã dựng' : 'Videos Edited',
                   },
-                  {
-                    val: '35K+',
-                    label: lang === 'vi' ? 'Cộng đồng Tk Media' : 'Tk Media Community',
-                  },
-                  {
-                    val: '03',
-                    label: lang === 'vi' ? 'Giải Tỉnh & Quốc gia' : 'Major Awards',
-                  },
                 ].map((m) => (
                   <div
-                    key={m.val}
+                    key={m.label}
                     className="rounded-2xl border border-white/12 bg-white/[0.03] px-4 py-3.5"
                   >
                     <p className="font-architect text-2xl font-extrabold tracking-tight">{m.val}</p>
@@ -178,22 +182,22 @@ export function MediaKitModal({
                   <div className="mt-3.5 space-y-3.5 text-xs leading-relaxed text-neutral-300">
                     <div>
                       <p className="text-sm font-semibold text-white">
-                        ELEC Science AI — elecai.id.vn
+                        ELEC Science AI — elecai.id.vn (30,000+ users · 1,000+ teachers)
                       </p>
                       <p className="mt-1">
                         {lang === 'vi'
-                          ? 'Hệ sinh thái học tập STEM tích hợp Hybrid Neuro-Symbolic LLM + bộ giải toán/hóa BigInt Gauss, 6 chế độ gia sư AI, 7 phòng lab Vật lý 3D 60fps (Three.js) và giám sát thi MediaPipe (600ms).'
-                          : 'STEM AI ecosystem combining Hybrid Neuro-Symbolic LLM + BigInt Gauss deterministic solvers, 6 AI tutor modes, 7 60fps Three.js physics labs, and browser-side MediaPipe proctoring.'}
+                          ? 'Hệ sinh thái học tập STEM phục vụ hơn 30.000 người dùng & hơn 1.000 giáo viên: tích hợp Hybrid Neuro-Symbolic LLM + bộ giải toán/hóa BigInt Gauss, 6 chế độ gia sư AI, 7 phòng lab Vật lý 3D 60fps (Three.js) và giám sát thi MediaPipe (600ms).'
+                          : 'STEM AI ecosystem serving 30,000+ users & 1,000+ teachers: combining Hybrid Neuro-Symbolic LLM + BigInt Gauss deterministic solvers, 6 AI tutor modes, 7 60fps Three.js physics labs, and browser-side MediaPipe proctoring.'}
                       </p>
                     </div>
                     <div className="border-t border-white/10 pt-3">
                       <p className="text-sm font-semibold text-white">
-                        PhotobothNe™ — photobothne.io.vn
+                        PhotobothNe™ — photobothne.io.vn (350,000+ users)
                       </p>
                       <p className="mt-1">
                         {lang === 'vi'
-                          ? 'Nền tảng photobooth web tương tác thời gian thực với bộ lọc màu điện ảnh và xử lý canvas mượt.'
-                          : 'Real-time browser photobooth platform with cinema color LUTs and instant canvas rendering.'}
+                          ? 'Nền tảng photobooth 4-cut trình duyệt đã vượt mốc 350.000 người dùng với khung ảnh tùy biến, bộ lọc điện ảnh, chụp đôi từ xa và sách ảnh 3D Scrapbook.'
+                          : 'Zero-download browser 4-cut photobooth surpassing 350,000+ users with custom frames, cinema color LUTs, remote duo shoots, and interactive 3D Scrapbook.'}
                       </p>
                     </div>
                   </div>
@@ -215,11 +219,12 @@ export function MediaKitModal({
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       {[
                         'Viettel Cyber Security',
+                        'Vinmec Healthcare',
+                        'Goldsun Media',
+                        'FPT',
+                        'ClassUp',
                         'British University Vietnam (BUV)',
                         'Đồng Phục Hải Anh',
-                        'LOTTE Hanoi Sky',
-                        'Goldsun Media',
-                        'Vinmec',
                       ].map((b) => (
                         <span
                           key={b}

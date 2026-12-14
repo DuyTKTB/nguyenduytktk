@@ -52,73 +52,85 @@
   animation: cli-blink 1.05s step-end infinite;
 }
 
-/* Apple Liquid Glass / VisionOS Frosted Monochrome Surfaces */
+/* Apple Liquid Glass / VisionOS Frosted Monochrome Surfaces (GPU-optimized blur radius) */
 .apple-glass {
   background: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.085) 0%,
-    rgba(255, 255, 255, 0.03) 55%,
-    rgba(255, 255, 255, 0.015) 100%
+    rgba(255, 255, 255, 0.032) 55%,
+    rgba(20, 20, 22, 0.72) 100%
   );
-  backdrop-filter: blur(28px) saturate(160%);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
   border: 1px solid rgba(255, 255, 255, 0.13);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
     inset 0 -1px 0 rgba(255, 255, 255, 0.04),
-    0 24px 60px rgba(0, 0, 0, 0.45);
+    0 20px 48px rgba(0, 0, 0, 0.42);
 }
 
 .apple-glass-pill {
   background: linear-gradient(
     135deg,
-    rgba(22, 22, 24, 0.76) 0%,
-    rgba(12, 12, 14, 0.66) 100%
+    rgba(24, 24, 27, 0.82) 0%,
+    rgba(12, 12, 14, 0.74) 100%
   );
-  backdrop-filter: blur(32px) saturate(180%);
-  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 16px 40px rgba(0, 0, 0, 0.48);
+    0 14px 34px rgba(0, 0, 0, 0.45);
 }
 
 .apple-glass-hover {
   transition:
-    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease,
-    background-color 0.3s ease,
-    box-shadow 0.38s ease;
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.35s ease;
 }
 
 .apple-glass-hover:hover {
   border-color: rgba(255, 255, 255, 0.34);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 30px 72px rgba(0, 0, 0, 0.62);
+    0 24px 56px rgba(0, 0, 0, 0.58);
 }
 
-/* Monochrome atmospheric spotlight behind cutouts & glass cards */
-@keyframes spotlight-breathe {
-  0% {
-    opacity: 0.4;
-    transform: scale(0.95);
-  }
-  100% {
-    opacity: 0.72;
-    transform: scale(1.06);
-  }
+/* Subtle diagonal glass sheen sweep on hover (pure GPU transform) */
+.origin-card-shine {
+  position: relative;
+  overflow: hidden;
 }
 
+.origin-card-shine::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 62%
+  );
+  transform: translate3d(-100%, 0, 0);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.origin-card-shine:hover::after {
+  transform: translate3d(100%, 0, 0);
+}
+
+/* Monochrome atmospheric spotlight (pure radial gradient, zero heavy animated filter blur) */
 .mono-spotlight {
   background: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(255, 255, 255, 0.07) 40%,
-    transparent 72%
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.045) 38%,
+    transparent 70%
   );
-  filter: blur(64px);
-  animation: spotlight-breathe 5.5s ease-in-out infinite alternate;
 }
 
 /* Ghost stroked typography */
@@ -194,7 +206,6 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-left,
   .animate-marquee-right,
-  .mono-spotlight,
   .cli-cursor {
     animation: none;
   }
